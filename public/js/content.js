@@ -9,8 +9,8 @@ window.SLUTZ = {
   /* ---------- INFOS DU BAR (À CONFIRMER) ---------- */
   info: {
     todo: false,                       // adresse confirmée par Alex
-    hoursTodo: false,                  // horaires confirmés par Alex (16:00 – 02:00)
-    open: "16:00",                     // heure d'ouverture (Bangkok)
+    hoursTodo: false,                  // horaires confirmés par Alex : tous les jours 15:00 – 02:00 (14 déc.)
+    open: "15:00",                     // heure d'ouverture (Bangkok)
     close: "02:00",                    // heure de fermeture (après minuit = ok)
     address: "Soi 6, Pattaya, Chonburi",
     mapQuery: "Slutz Bar Soi 6 Pattaya",
