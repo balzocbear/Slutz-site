@@ -123,7 +123,7 @@ function openStatus(){
   const el = $('#status');
   el.classList.toggle('closed', !open);
   const hh = String(Math.floor(now / 60)).padStart(2, '0') + ':' + String(now % 60).padStart(2, '0');
-  $('span', el).innerHTML = (open ? `${esc(T('openNow'))} · ${esc(T('closesAt'))} ${esc(I.close)}` : `${esc(T('closedNow'))} · ${esc(T('opensAt'))} ${esc(I.open)}`)
+  $('span', el).innerHTML = (open ? `<b>${esc(T('openNow'))}</b><em class="st-till"> · ${esc(T('closesAt'))} ${esc(I.close)}</em>` : `<b>${esc(T('closedNow'))}</b><em class="st-till"> · ${esc(T('opensAt'))} ${esc(I.open)}</em>`)
     + ` <small class="tz">${esc(T('thaiTime'))} ${hh}</small>` + tbc(I.hoursTodo);
 }
 setInterval(() => safe(openStatus), 60000);
@@ -149,7 +149,7 @@ function sfx(kind){
     else if (kind === 'section'){ noise('bandpass', 3000, 600, 2, .3, .5, .05); }                                     /* swoosh de section */
     else if (kind === 'scratch'){ const n = AC.createBufferSource(); n.buffer = NOISE; const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 6;
       [900, 2600, 700, 2200, 1200].forEach((v, i) => f.frequency.setValueAtTime(v, t + i * .045)); n.connect(f); env(f, .01, .8, .26); n.start(t); n.stop(t + .3); }
-    else if (kind === 'on'){ osc('sawtooth', 60, 30, .6, .6); noise('lowpass', 8000, 200, .7, .5, .7); osc('sine', 55, 35, .7, 1); } /* impact grave */
+    else if (kind === 'on'){ osc('sine', 1320, 1320, .09, .16, .004); } /* bouton son : petit pip propre */
     else if (kind === 'party'){ osc('sine', 660, 660, .14, .22); setTimeout(() => sfx('_hi'), 90); noise('bandpass', 500, 3000, 1, .3, .25, .03); } /* « Let's party » : petit ding doux */
     else if (kind === '_hi'){ osc('sine', 990, 990, .3, .2); }
     else if (kind === 'clink'){                                                                       /* deux verres qui trinquent : ding ding */

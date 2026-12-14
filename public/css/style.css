@@ -450,3 +450,32 @@ h1 .g,h2 .g{text-shadow:none}
   .intro .in-line{font-size:11px;letter-spacing:.28em}
   .intro .enter{margin-top:4px}
 }
+
+/* ---------- statut ouvert/fermé dans la barre du haut + vidéo plus grande sur téléphone (v23) ---------- */
+.top .status{height:40px;margin:0;padding:0 14px 0 12px;gap:8px;font-size:13px;white-space:nowrap;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,30,40,.55)}
+.top .status.closed{background:var(--glass)}
+.top .status i{width:9px;height:9px;flex:none}
+.top .status b{font-weight:800}
+.top .status em{font-style:normal;font-weight:700}
+.top .status .tz{font-size:11.5px}
+@media (max-width:1240px){.top .status .tz{display:none}}
+@media (max-width:1040px){.top .status .st-till{display:none}}
+@media (max-width:860px){
+  .top .status{height:36px;padding:0 11px 0 10px;font-size:12px;gap:7px}
+  .top .status .st-till{display:none}
+  .hero{padding-top:72vh;padding-top:72svh}
+  .hero-media{height:88vh;height:88svh;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,#000 76%,transparent 100%)}
+  .hero-poster,.hero-vid{object-position:50% 30%}
+}
+@media (max-width:400px){
+  .top{gap:6px}.top-act{gap:6px}
+  .top .lang-btn svg{display:none}
+  .top .lang-btn{padding:0 10px}
+  .top .status{padding:0 9px 0 8px;font-size:11.5px}
+}
+
+/* ---------- plus de carrés ni de surbrillance au toucher sur les boutons (v24) ---------- */
+a,button{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+.tab-mid:focus,.tab-mid:focus-visible{outline:none}
+.tab-mid:focus-visible em{outline:2px solid var(--cyan);outline-offset:4px}

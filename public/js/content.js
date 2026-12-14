@@ -50,7 +50,7 @@ window.SLUTZ = {
 
   /* ---------- SON ---------- */
   sound: {
-    music: "assets/audio/slutz-phonk.mp3",      // phonk + EDM voix de meuf (version B choisie par Alex), boucle avec fondu 1 s
+    music: "assets/audio/slutz-montagem.mp3",      // phonk + EDM voix de meuf (version B choisie par Alex), boucle avec fondu 1 s
     musicVolume: .6,
     sfx: true,                                   // effets sonores club (whoosh, impact, scratch, bip néon)
     sfxVolume: .8
