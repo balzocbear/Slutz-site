@@ -31,9 +31,9 @@ window.SLUTZ = {
      Mets-la dans assets/video/ et remplis video / videoWide.
      Vide = intro sans vidéo (fond sombre + logo néon). */
   intro: {
-    video: "assets/intro/intro.mp4",          // vertical 9:16 (téléphone), en boucle muette
+    video: "assets/video/slutz-girl.mp4",          // vertical 9:16 (téléphone), en boucle muette
     videoWide: "",                            // horizontal 16:9 (ordi) : vide = la vidéo verticale au centre, fond flouté
-    poster: "assets/intro/intro-poster.webp",
+    poster: "assets/video/slutz-girl-poster.webp",
     posterWide: ""
   },
 
@@ -42,9 +42,9 @@ window.SLUTZ = {
      Vide = l'image poster avec un zoom lent.
      Si seule la vidéo téléphone existe : sur ordi elle s'affiche dans un cadre néon à droite. */
   hero: {
-    video: "assets/video/hero2.mp4",           // 2e clip d'Alex (blonde, bokeh bleu/rose), boucle avec fondu
+    video: "assets/video/slutz-girl.mp4",           // même vidéo que l'intro (choix d'Alex, 14 déc.), boucle avec fondu
     videoWide: "",
-    poster: "assets/video/hero2-poster.webp",
+    poster: "assets/video/slutz-girl-poster.webp",
     posterWide: "assets/img/hero-pc.webp"
   },
 
