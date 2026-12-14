@@ -1,6 +1,6 @@
 {
   // Site vitrine du bar Slutz (Soi 6, Pattaya), servi par Cloudflare Workers Static Assets.
-  "name": "slutz",
+  "name": "slutz-site",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
