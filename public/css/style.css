@@ -75,16 +75,8 @@ h2{font-size:clamp(2.1rem,5.4vw,4rem)}
 /* ---------- INTRO ---------- */
 .intro{position:fixed;inset:0;z-index:100;background:#05020b;display:grid;place-items:center;overflow:hidden;transition:opacity .7s var(--ease),visibility .7s}
 html.in .intro,.intro.out{opacity:0;visibility:hidden;pointer-events:none}
-.in-bg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;filter:brightness(.7);animation:inBg 2.4s var(--ease) .2s forwards}
-@keyframes inBg{from{opacity:0;transform:scale(1.12)}to{opacity:.75;transform:scale(1)}}
-.intro.play .in-bg{display:none}
-.in-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.in-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .6s}
 .intro.play .in-vid{opacity:1}
-.intro.play .in-fan{display:none}
-.in-fan{position:relative;width:100vw;height:clamp(180px,34vh,320px);margin-bottom:4px}
-.in-fan img{position:absolute;left:50%;bottom:0;translate:-50% 0;width:clamp(104px,26vw,200px);aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:2px solid rgba(255,255,255,.85);opacity:0;
-  transform:translateY(40vh) rotate(0);animation:fan 1.1s var(--ease) forwards;filter:saturate(1.1);box-shadow:0 18px 40px -12px #000}
-@keyframes fan{to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 .in-glow{position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 50%,rgba(255,47,184,.28),transparent 70%),radial-gradient(70% 50% at 50% 60%,rgba(25,242,255,.12),transparent 70%);pointer-events:none}
 .in-ui{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px;text-align:center}
 .in-logo{width:min(72vw,400px);opacity:0;transform:scale(.86);filter:blur(10px) drop-shadow(0 0 0 transparent)}
@@ -359,3 +351,83 @@ video.ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- intro vidéo (v12) ---------- */
+/* logo + bouton en bas pour laisser voir le visage, dégradé sombre dessous */
+.intro{place-items:end center}
+.intro .in-ui{padding-bottom:calc(92px + var(--safe-b))}
+.intro .in-glow{background:linear-gradient(to top,rgba(5,2,11,.92) 0%,rgba(5,2,11,.55) 26%,transparent 52%),radial-gradient(60% 30% at 50% 85%,rgba(255,47,184,.25),transparent 70%)}
+.intro .in-logo{width:min(64vw,360px)}
+/* néon du logo qui respire */
+.intro.end .in-logo{animation:logoIn 1.2s var(--ease) forwards,neonBreath 2.6s ease-in-out 1.2s infinite}
+@keyframes neonBreath{0%,100%{filter:drop-shadow(0 0 14px rgba(255,106,230,.75)) drop-shadow(0 0 32px rgba(25,242,255,.45))}
+  50%{filter:drop-shadow(0 0 22px rgba(255,106,230,1)) drop-shadow(0 0 54px rgba(25,242,255,.7))}}
+/* ENTER qui pulse */
+.intro.end .enter{animation:enterPulse 1.6s ease-in-out 1.4s infinite}
+@keyframes enterPulse{0%,100%{box-shadow:0 0 34px -6px rgba(255,106,230,.8),0 0 0 0 rgba(255,106,230,.55);scale:1}
+  50%{box-shadow:0 0 60px -2px rgba(25,242,255,.9),0 0 0 14px rgba(255,106,230,0);scale:1.05}}
+/* écran large : vidéo verticale au centre, fond flouté */
+.intro.tall::before{content:"";position:absolute;inset:-60px;background:var(--in-poster) center/cover;filter:blur(36px) brightness(.4) saturate(1.3);z-index:0}
+.intro.tall .in-vid{object-fit:contain;z-index:1}
+.intro.tall .in-glow,.intro.tall .in-ui{z-index:2}
+.intro.tall .in-ui{z-index:3}
+/* sortie : la vidéo zoome et se floute, le logo monte */
+.intro{transition:opacity .9s var(--ease) .15s,visibility .9s .15s}
+.in-vid{transition:opacity .6s,transform 1s var(--ease),filter 1s var(--ease)}
+.intro.out .in-vid{transform:scale(1.18);filter:blur(10px) brightness(1.6)}
+.in-ui{transition:transform .9s var(--ease),opacity .6s}
+.intro.out .in-ui{transform:translateY(-30px) scale(1.08);opacity:0}
+@media (prefers-reduced-motion:reduce){.intro.end .enter,.intro.end .in-logo{animation:none;opacity:1;transform:none;filter:none}}
+
+/* ---------- pimp gen Z cyberpunk (v14) ---------- */
+/* boutons : dégradé qui coule, reflet qui passe, halo néon */
+.btn{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#ff2fb8,#b45cff,#19f2ff,#ff2fb8);background-size:300% 100%;
+  animation:btnFlow 6s linear infinite;text-shadow:0 1px 8px rgba(20,6,31,.45);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 0 18px -2px rgba(255,47,184,.8),0 0 42px -10px rgba(25,242,255,.8)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+  transform:translateX(-120%);animation:btnShine 3.8s ease-in-out infinite}
+.btn:hover{box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 0 26px 0 rgba(255,47,184,.95),0 0 60px -6px rgba(25,242,255,.9)}
+@keyframes btnFlow{to{background-position:300% 0}}
+@keyframes btnShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.btn.ghost{background:rgba(25,242,255,.06);animation:none;text-shadow:0 0 10px rgba(25,242,255,.7);
+  box-shadow:0 0 0 2px var(--cyan) inset,0 0 18px -2px rgba(25,242,255,.7),0 0 18px -6px rgba(25,242,255,.6) inset}
+.btn.ghost::after{background:linear-gradient(110deg,transparent 35%,rgba(25,242,255,.35) 50%,transparent 65%)}
+/* puces (langue, son, promo) : bord néon */
+.chip{transition:box-shadow .25s,border-color .25s}
+.chip:hover{border-color:rgba(255,106,230,.8);box-shadow:0 0 16px -2px rgba(255,47,184,.75)}
+.promo-btn{animation:promoGlow 2.2s ease-in-out infinite}
+@keyframes promoGlow{50%{box-shadow:0 0 28px 0 rgba(255,47,184,1),0 0 44px -8px rgba(25,242,255,.9)}}
+/* icônes qui brillent */
+.soc svg,.tabbar a svg,.snd svg,.lang-btn svg{filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor)}
+.soc.fb svg{color:#7fb0ff}.soc.ig svg{color:var(--cyan)}.soc.yt svg{color:#ff5a6e}
+.soc svg{animation:iconGlow 2.8s ease-in-out infinite}
+.soc.ig svg{animation-delay:.9s}.soc.yt svg{animation-delay:1.8s}
+@keyframes iconGlow{50%{filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 16px currentColor);transform:scale(1.08)}}
+.socials a{transition:background .2s,box-shadow .2s,transform .2s}
+.socials a:hover{transform:translateY(-2px);box-shadow:0 0 22px -4px currentColor}
+.tabbar a.act svg{animation:iconGlow 2s ease-in-out infinite}
+.tab-mid em{box-shadow:0 0 0 3px rgba(5,2,11,.9),0 0 22px 2px rgba(255,47,184,.85),0 0 40px -4px rgba(25,242,255,.8);animation:midPulse 2.4s ease-in-out infinite}
+@keyframes midPulse{50%{box-shadow:0 0 0 3px rgba(5,2,11,.9),0 0 32px 6px rgba(25,242,255,.9),0 0 56px 0 rgba(255,47,184,.8)}}
+.pill a.act{box-shadow:0 0 0 1px rgba(255,106,230,.6) inset,0 0 16px -4px rgba(255,47,184,.9);text-shadow:0 0 10px rgba(255,106,230,.8)}
+/* petit décalage RGB façon glitch sur les titres et les numéros de section */
+.kicker{text-shadow:0 0 12px rgba(25,242,255,.6)}
+.kicker b{box-shadow:0 0 16px -2px rgba(255,47,184,.9)}
+h1,h2{text-shadow:2px 0 0 rgba(255,47,184,.35),-2px 0 0 rgba(25,242,255,.35)}
+h1 .g,h2 .g{text-shadow:none}
+/* horaires : heure thaïe en direct */
+.status .tz{font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-left:2px;padding-left:10px;border-left:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.btn,.btn::after,.promo-btn,.soc svg,.tabbar a.act svg,.tab-mid em{animation:none}}
+
+/* ---------- emoji néon des sections (v16) ---------- */
+.kemo{display:inline-block;font-style:normal;font-size:20px;line-height:1;margin-right:-2px;
+  filter:saturate(1.6) brightness(1.15) drop-shadow(0 0 4px rgba(255,106,230,.95)) drop-shadow(0 0 12px rgba(25,242,255,.75));animation:kemo 2.6s ease-in-out infinite}
+@keyframes kemo{50%{transform:scale(1.15) rotate(-6deg);filter:saturate(1.8) brightness(1.3) drop-shadow(0 0 7px rgba(255,106,230,1)) drop-shadow(0 0 20px rgba(25,242,255,.95))}}
+@media (prefers-reduced-motion:reduce){.kemo{animation:none}}
+
+/* ---------- mots néon + effet wouah (v17) ---------- */
+.neo{color:#ffd6f7;font-weight:800;text-shadow:0 0 4px #fff,0 0 10px #ff6ae6,0 0 22px #ff2fb8,0 0 40px rgba(255,47,184,.7);animation:neoFlick 3.4s infinite}
+.neo.cy{color:#d8fdff;text-shadow:0 0 4px #fff,0 0 10px #19f2ff,0 0 22px #19f2ff,0 0 40px rgba(25,242,255,.7);animation-delay:1.3s}
+@keyframes neoFlick{0%,100%{opacity:1}45%{opacity:1;text-shadow:0 0 6px #fff,0 0 16px currentColor,0 0 32px #ff2fb8,0 0 60px rgba(255,47,184,.8)}
+  47%{opacity:.45}48%{opacity:1}50%{opacity:.7}51%{opacity:1}}
+.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
+@media (prefers-reduced-motion:reduce){.neo{animation:none}}

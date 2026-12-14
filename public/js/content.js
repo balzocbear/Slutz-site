@@ -29,11 +29,11 @@ window.SLUTZ = {
   /* ---------- INTRO ----------
      Plus tard : la vidéo de la bouteille de vodka 3 L.
      Mets-la dans assets/video/ et remplis video / videoWide.
-     Vide = intro sans vidéo (photos + logo néon). */
+     Vide = intro sans vidéo (fond sombre + logo néon). */
   intro: {
-    video: "",          // vertical 9:16 (téléphone)
-    videoWide: "",      // horizontal 16:9 (ordi)
-    poster: "",
+    video: "assets/intro/intro.mp4",          // vertical 9:16 (téléphone), en boucle muette
+    videoWide: "",                            // horizontal 16:9 (ordi) : vide = la vidéo verticale au centre, fond flouté
+    poster: "assets/intro/intro-poster.webp",
     posterWide: ""
   },
 
@@ -42,15 +42,15 @@ window.SLUTZ = {
      Vide = l'image poster avec un zoom lent.
      Si seule la vidéo téléphone existe : sur ordi elle s'affiche dans un cadre néon à droite. */
   hero: {
-    video: "assets/video/hero.mp4",
+    video: "assets/video/hero2.mp4",           // 2e clip d'Alex (blonde, bokeh bleu/rose), boucle avec fondu
     videoWide: "",
-    poster: "assets/video/hero-poster.webp",
+    poster: "assets/video/hero2-poster.webp",
     posterWide: "assets/img/hero-pc.webp"
   },
 
   /* ---------- SON ---------- */
   sound: {
-    music: "assets/audio/slutz-edm.mp3",        // EDM big room 130 BPM choisie par Alex (Magnific), boucle avec fondu
+    music: "assets/audio/slutz-phonk.mp3",      // phonk + EDM voix de meuf (version B choisie par Alex), boucle avec fondu 1 s
     musicVolume: .6,
     sfx: true,                                   // effets sonores club (whoosh, impact, scratch, bip néon)
     sfxVolume: .8
@@ -111,7 +111,7 @@ window.SLUTZ = {
     en: {
       introLine: "Soi 6 · Pattaya · 20+", enter: "Let's party", skip: "Skip", sound: "Sound",
       navBar: "The Bar", navGirls: "Girls", navStories: "Videos", navNights: "Promos", navFind: "Find us",
-      promoBtn: "PROMOTION", openNow: "Open now", closedNow: "Closed", opensAt: "opens", closesAt: "till",
+      promoBtn: "PROMOTION", openNow: "Open now", closedNow: "Closed", opensAt: "opens", closesAt: "till", thaiTime: "Thai time",
       tagline: "Soi 6's *wildest* party bar.",
       heroSub: "Neon, loud music, cold drinks and the cutest crew on Soi 6. Come say hi, stay for the party.",
       ctaGirls: "Meet the girls", ctaFind: "Find us",
@@ -129,7 +129,7 @@ window.SLUTZ = {
     ko: {
       introLine: "소이 6 · 파타야 · 20+", enter: "파티 시작", skip: "건너뛰기", sound: "사운드",
       navBar: "바", navGirls: "걸즈", navStories: "영상", navNights: "프로모션", navFind: "오시는 길",
-      promoBtn: "프로모션", openNow: "영업 중", closedNow: "영업 종료", opensAt: "오픈", closesAt: "까지",
+      promoBtn: "프로모션", openNow: "영업 중", closedNow: "영업 종료", opensAt: "오픈", closesAt: "까지", thaiTime: "태국 시간",
       tagline: "소이 6에서 가장 *핫한* 파티 바.",
       heroSub: "네온, 큰 음악, 시원한 술, 그리고 소이 6에서 제일 귀여운 걸즈. 인사하러 왔다가 파티까지 즐기세요.",
       ctaGirls: "걸즈 보기", ctaFind: "오시는 길",
@@ -147,7 +147,7 @@ window.SLUTZ = {
     ja: {
       introLine: "ソイ6 · パタヤ · 20+", enter: "パーティーへ", skip: "スキップ", sound: "サウンド",
       navBar: "バー", navGirls: "ガールズ", navStories: "動画", navNights: "プロモ", navFind: "アクセス",
-      promoBtn: "プロモーション", openNow: "営業中", closedNow: "営業時間外", opensAt: "開店", closesAt: "まで",
+      promoBtn: "プロモーション", openNow: "営業中", closedNow: "営業時間外", opensAt: "開店", closesAt: "まで", thaiTime: "タイ時間",
       tagline: "ソイ6でいちばん*アツい*パーティーバー。",
       heroSub: "ネオン、大音量の音楽、冷たいドリンク、そしてソイ6でいちばんかわいいガールズ。挨拶に来て、そのままパーティーへ。",
       ctaGirls: "ガールズを見る", ctaFind: "アクセス",
@@ -165,7 +165,7 @@ window.SLUTZ = {
     zh: {
       introLine: "Soi 6 · 芭提雅 · 20+", enter: "开始派对", skip: "跳过", sound: "声音",
       navBar: "酒吧", navGirls: "美女", navStories: "视频", navNights: "优惠", navFind: "位置",
-      promoBtn: "优惠活动", openNow: "营业中", closedNow: "已打烊", opensAt: "开门", closesAt: "至",
+      promoBtn: "优惠活动", openNow: "营业中", closedNow: "已打烊", opensAt: "开门", closesAt: "至", thaiTime: "泰国时间",
       tagline: "Soi 6 最*疯狂*的派对酒吧。",
       heroSub: "霓虹灯、劲爆音乐、冰爽饮品，还有 Soi 6 最可爱的美女们。来打个招呼，留下来一起嗨。",
       ctaGirls: "看看美女", ctaFind: "怎么来",
@@ -183,7 +183,7 @@ window.SLUTZ = {
     th: {
       introLine: "ซอย 6 · พัทยา · 20+", enter: "ไปปาร์ตี้กัน", skip: "ข้าม", sound: "เสียง",
       navBar: "บาร์", navGirls: "สาวๆ", navStories: "วิดีโอ", navNights: "โปรโมชั่น", navFind: "แผนที่",
-      promoBtn: "โปรโมชั่น", openNow: "เปิดอยู่", closedNow: "ปิด", opensAt: "เปิด", closesAt: "ถึง",
+      promoBtn: "โปรโมชั่น", openNow: "เปิดอยู่", closedNow: "ปิด", opensAt: "เปิด", closesAt: "ถึง", thaiTime: "เวลาไทย",
       tagline: "บาร์ปาร์ตี้ที่ *มันส์* ที่สุดในซอย 6",
       heroSub: "นีออน เพลงดัง เครื่องดื่มเย็นๆ และสาวๆ น่ารักที่สุดในซอย 6 แวะมาทักทาย แล้วอยู่ปาร์ตี้กัน",
       ctaGirls: "ดูสาวๆ", ctaFind: "แผนที่",
