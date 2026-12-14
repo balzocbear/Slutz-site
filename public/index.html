@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@400;500;700;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=28">
 <script>try{ if(sessionStorage.getItem('slz-in')) document.documentElement.classList.add('in'); }catch(e){}</script>
 </head>
 <body>
@@ -34,6 +34,7 @@
     <img class="in-logo" alt="Slutz">
     <p class="in-line" data-t="introLine"></p>
     <button class="enter" id="enterBtn" type="button"><span data-t="enter"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <button class="alt-btn in-alt" id="inAlt" type="button" aria-pressed="false"><span class="alt-off" data-t="altBtn"></span><span class="alt-on" data-t="altBtnOn"></span></button>
   </div>
   <button class="in-snd chip" type="button" data-snd aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="sound"></span></button>
   <button class="in-skip chip" id="skipBtn" type="button"><span data-t="skip"></span></button>
@@ -84,6 +85,7 @@
     </div>
     <div class="wrap hero-in">
       <div class="hero-txt">
+        <button class="alt-btn" id="altBtn" type="button" aria-pressed="false"><span class="alt-off" data-t="altBtn"></span><span class="alt-on" data-t="altBtnOn"></span></button>
         <h1 data-h="tagline"></h1>
         <p class="lead" data-t="heroSub"></p>
         <div class="ctas">
@@ -208,7 +210,7 @@
   </div>
 </div>
 
-<script src="js/content.js?v=24"></script>
-<script src="js/main.js?v=24"></script>
+<script src="js/content.js?v=28"></script>
+<script src="js/main.js?v=28"></script>
 </body>
 </html>

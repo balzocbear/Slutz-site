@@ -131,6 +131,18 @@ setInterval(() => safe(openStatus), 60000);
 /* ---------- son : musique + petits effets ---------- */
 const S = C.sound || {}, SND = { on: false };
 const music = S.music ? Object.assign(new Audio(S.music), { loop: true, preload: 'none', volume: S.musicVolume ?? .55 }) : null;
+/* bouton « Are you alcoholic? » : un 2e son qui remplace la musique, avec un fondu doux */
+const MV = S.musicVolume ?? .55, AV = S.altVolume ?? MV;
+const alt = S.altMusic ? Object.assign(new Audio(S.altMusic), { loop: true, preload: 'none', volume: 0 }) : null;
+const cur = () => (SND.alt && alt) ? alt : music;
+function fadeTo(a, v, ms = 600){
+  if (!a) return; cancelAnimationFrame(a._raf);
+  const v0 = a.volume, t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / ms); try { a.volume = v0 + (v - v0) * k; } catch (e) {}
+    if (k < 1) a._raf = requestAnimationFrame(step); else if (v === 0) a.pause(); };
+  a._raf = requestAnimationFrame(step);
+}
+function playIn(a){ if (!a) return; if (a.paused){ try { a.volume = 0; } catch (e) {} a.play().catch(() => {}); } fadeTo(a, a === alt ? AV : MV); }
 let AC = null, NOISE = null;
 /* effets sonores club fabriqués dans le navigateur (aucun fichier) : bip néon, whoosh, impact, scratch */
 function sfx(kind){
@@ -165,14 +177,24 @@ function sfx(kind){
 function setSound(on, kind){
   SND.on = on;
   $$('[data-snd]').forEach(b => b.setAttribute('aria-pressed', on));
-  if (music){ if (on) music.play().catch(() => {}); else music.pause(); }
+  if (on) playIn(cur()); else [music, alt].forEach(a => { if (a){ cancelAnimationFrame(a._raf); a.pause(); } });
   if (on) sfx(kind || 'on');
 }
 $$('[data-snd]').forEach(b => b.addEventListener('click', () => setSound(!SND.on)));
-document.addEventListener('visibilitychange', () => { if (SND.on && music) (document.hidden ? music.pause() : music.play().catch(() => {})); });
+document.addEventListener('visibilitychange', () => { const a = cur(); if (SND.on && a) (document.hidden ? a.pause() : a.play().catch(() => {})); });
+/* bascule « drunk mode » : utilisée par le bouton du haut de page et par celui de l'intro */
+function setAlt(on){
+  SND.alt = !!on;
+  $$('#altBtn,#inAlt').forEach(b => { b.classList.toggle('on', SND.alt); b.setAttribute('aria-pressed', SND.alt); });
+  if (!SND.on){ setSound(true, 'clink'); return; }
+  fadeTo(SND.alt ? music : alt, 0); playIn(cur());
+}
+safe(() => { const b = $('#altBtn'); if (!b) return; if (!alt){ b.hidden = true; return; }
+  b.addEventListener('click', () => setAlt(!SND.alt));
+});
 document.addEventListener('click', e => {
   const el = e.target.closest('a,button'); if (!el || el.matches('[data-snd]')) return;
-  sfx(el.closest('.promo-in,.promo-btn,.bub,#phone') ? 'clink' : el.closest('.gcard,.bento figure') ? 'open' : el.closest('[data-lang],.lang-btn') ? 'scratch' : el.closest('.btn') ? 'open' : 'tap');
+  sfx(el.closest('.promo-in,.promo-btn,.bub,#phone,#altBtn,#inAlt') ? 'clink' : el.closest('.gcard,.bento figure') ? 'open' : el.closest('[data-lang],.lang-btn') ? 'scratch' : el.closest('.btn') ? 'open' : 'tap');
 }, true);
 
 /* ---------- intro ---------- */
@@ -213,13 +235,18 @@ function intro(){
   /* si le visiteur a lui-même coupé le son sur l'intro, ENTER ne le rallume pas */
   let sndTouched = false;
   $('[data-snd]', box).addEventListener('click', () => { sndTouched = true; });
-  $('#enterBtn').addEventListener('click', () => {
-    if (!sndTouched || SND.on) setSound(true, 'clink');                    /* musique + même ding ding que PROMOTION */
-    safe(() => burst($('#enterBtn'), 1));                                  /* explosion néon */
+  const leave = btn => {
+    safe(() => burst(btn, 1));                                             /* explosion néon */
     box.classList.add('out'); document.body.style.overflow = '';
     try { sessionStorage.setItem('slz-in', '1'); } catch (e) {}
     setTimeout(() => { if (v.isConnected) v.pause(); box.remove(); }, 1000);
+  };
+  $('#enterBtn').addEventListener('click', () => {
+    if (!sndTouched || SND.on) setSound(true, 'clink');                    /* musique + même ding ding que PROMOTION */
+    leave($('#enterBtn'));
   });
+  const ia = $('#inAlt');                                                  /* « Are you alcoholic? » : entre sur le site en drunk mode */
+  if (ia){ if (!alt) ia.hidden = true; else ia.addEventListener('click', () => { safe(() => setAlt(true)); leave(ia); }); }
 }
 
 /* ---------- vidéo du haut (accueil) ---------- */
