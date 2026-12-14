@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slutz · Soi 6 Pattaya</title>
+<meta name="claude:search" content="One-page showcase website for a neon party bar on Soi 6, Pattaya. Visitors watch an intro, see the drink promotions, browse photos and short videos, and find the bar on a map. Dark violet look with pink and cyan neon, in English, Korean, Japanese, Chinese and Thai.">
+<meta name="description" content="Slutz, party girls bar on Soi 6, Pattaya. Neon, loud music, cold drinks and the cutest crew on Soi 6. 20+ only.">
+<meta name="theme-color" content="#0a0414">
+<meta property="og:title" content="Slutz · Soi 6 Pattaya">
+<meta property="og:description" content="Soi 6's wildest party bar.">
+<meta property="og:image" content="assets/img/bar-interieur.webp">
+<link rel="icon" href="assets/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@400;500;700;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{ if(sessionStorage.getItem('slz-in')) document.documentElement.classList.add('in'); }catch(e){}</script>
+</head>
+<body>
+
+<!-- 1. INTRO -->
+<div class="intro" id="intro" aria-label="Slutz">
+  <div class="in-bg" aria-hidden="true"></div>
+  <video class="in-vid" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="in-glow" aria-hidden="true"></div>
+  <div class="in-ui">
+    <div class="in-fan" id="inFan" aria-hidden="true"></div>
+    <img class="in-logo" alt="Slutz">
+    <p class="in-line" data-t="introLine"></p>
+    <button class="enter" id="enterBtn" type="button"><span data-t="enter"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <button class="in-snd chip" type="button" data-snd aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="sound"></span></button>
+  <button class="in-skip chip" id="skipBtn" type="button"><span data-t="skip"></span></button>
+</div>
+
+<!-- fond fixe -->
+<div class="bg" aria-hidden="true"><div class="bg-img"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="bg-grid"></div></div>
+
+<!-- 2. EN-TÊTE -->
+<header class="top">
+  <a class="live promo-btn chip" id="promoBtn" href="#promos"><i aria-hidden="true"></i><span data-t="promoBtn"></span></a>
+  <nav class="pill" aria-label="Menu">
+    <a href="#bar" data-t="navBar"></a>
+    <a href="#promos" data-t="navNights"></a>
+    <a class="pill-logo" href="#home" aria-label="Slutz"><img alt="Slutz"></a>
+    <a href="#girls" data-t="navGirls"></a>
+    <a href="#stories" data-t="navStories"></a>
+    <a href="#find" data-t="navFind"></a>
+  </nav>
+  <div class="top-act">
+    <div class="lang-dd">
+      <button class="lang-btn chip" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lang-cur">EN</span></button>
+      <div class="lang-menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-lang="en">English</button><button type="button" role="menuitem" data-lang="ko">한국어</button><button type="button" role="menuitem" data-lang="ja">日本語</button><button type="button" role="menuitem" data-lang="zh">中文</button><button type="button" role="menuitem" data-lang="th">ไทย</button>
+      </div>
+    </div>
+    <button class="snd chip" type="button" data-snd aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+
+<!-- barre du bas (téléphone) -->
+<nav class="tabbar" aria-label="Menu">
+  <a href="#bar"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0zM12 16v5M8.5 21h7"/></svg><span data-t="navBar"></span></a>
+  <a href="#promos"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.4 5.8.4-4.5 3.7 1.4 5.7L12 15.1 7.1 18.2l1.4-5.7L4 8.8l5.8-.4z"/></svg><span data-t="navNights"></span></a>
+  <a class="tab-mid" href="#stories" aria-label="Videos"><em><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></em></a>
+  <a href="#girls"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="navGirls"></span></a>
+  <a href="#find"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="navFind"></span></a>
+</nav>
+
+<main>
+  <!-- 3. ACCUEIL -->
+  <section class="hero" id="home">
+    <div class="hero-media" id="heroMedia" aria-hidden="true">
+      <img class="hero-poster" alt="">
+      <video class="hero-vid" muted playsinline loop preload="metadata"></video>
+      <div class="hero-shade"></div>
+    </div>
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="status" id="status"><i aria-hidden="true"></i><span></span></p>
+        <h1 data-h="tagline"></h1>
+        <p class="lead" data-t="heroSub"></p>
+        <div class="ctas">
+          <a class="btn" href="#girls" data-t="ctaGirls"></a>
+          <a class="btn ghost" href="#find" data-t="ctaFind"></a>
+        </div>
+      </div>
+      <div class="stack" id="heroStack">
+        <span class="sticker s-age" data-t="age"></span>
+        <span class="sticker s-soi">Soi 6 ✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LE BAR -->
+  <section class="sec bar" id="bar">
+    <div class="wrap bar-in">
+      <div class="bento reveal" id="barPhotos"></div>
+      <div class="bar-txt reveal">
+        <p class="kicker"><b>01</b><span data-t="barKicker"></span></p>
+        <h2 data-h="barTitle"></h2>
+        <div class="bar-desc" id="barLines"></div>
+        <div class="facts">
+          <span class="fact"><b>Soi 6</b>Pattaya</span>
+          <span class="fact"><b data-t="hours"></b><em id="barHours"></em></span>
+          <span class="fact"><b>20+</b><em data-t="idTxt"></em></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROMOTIONS -->
+  <section class="sec nights" id="promos">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="kicker"><b>02</b><span data-t="nightsKicker"></span></p>
+        <h2 data-h="nightsTitle"></h2>
+        <p class="sub" data-t="nightsSub"></p>
+      </header>
+      <div class="flyers" id="nightsList"></div>
+    </div>
+  </section>
+
+  <!-- 6. LES FILLES -->
+  <section class="sec girls" id="girls">
+    <div class="wrap">
+      <header class="head center reveal">
+        <p class="kicker"><b>03</b><span data-t="girlsKicker"></span></p>
+        <h2 data-h="girlsTitle"></h2>
+        <p class="sub" data-t="girlsSub"></p>
+      </header>
+      <div class="g-grid" id="girlsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 7. VIDÉOS -->
+  <section class="sec stories" id="stories">
+    <div class="wrap st-in">
+      <div class="st-txt reveal">
+        <p class="kicker"><b>04</b><span data-t="storiesKicker"></span></p>
+        <h2 data-h="storiesTitle"></h2>
+        <p class="sub" data-t="storiesSub"></p>
+        <div class="bubbles" id="bubbles"></div>
+      </div>
+      <button class="phone reveal" id="phone" type="button">
+        <video class="ph-img" muted loop playsinline preload="metadata"></video>
+        <span class="ph-top" aria-hidden="true"><img class="ph-av" alt=""><b class="ph-name"></b><em>LIVE</em></span>
+        <span class="ph-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-t="watch"></span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 8. ACCÈS -->
+  <section class="sec find" id="find">
+    <div class="wrap find-in">
+      <div class="find-txt reveal">
+        <p class="kicker"><b>05</b><span data-t="findKicker"></span></p>
+        <h2 data-h="findTitle"></h2>
+        <div class="info">
+          <div class="row"><span data-t="address"></span><b id="addr"></b></div>
+          <div class="row"><span data-t="hours"></span><b id="hours"></b></div>
+        </div>
+        <p class="follow" data-t="follow"></p>
+        <div class="socials" id="socials"></div>
+      </div>
+      <div class="map reveal" id="map">
+        <div class="map-frame" id="mapFrame"></div>
+        <div class="map-card"><div><b>Slutz on Soi 6</b><span>Soi 6 · Pattaya</span></div><a class="btn" id="mapLink" target="_blank" rel="noopener" data-t="openMaps"></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. FOOTER : logo néon -->
+<footer class="foot">
+  <div class="foot-glow" aria-hidden="true"></div>
+  <img class="foot-logo" alt="Slutz">
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="th">ไทย</button></div>
+  <p class="small" data-t="footer"></p>
+  <p class="small">© <span id="year"></span> Slutz · Soi 6</p>
+</footer>
+
+<!-- visionneuse photos -->
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" type="button" aria-label="Close">×</button>
+  <button class="lb-nav prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img alt="">
+  <video class="lb-vid" muted loop playsinline hidden></video>
+  <button class="lb-nav next" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="lb-count"></p>
+</div>
+
+<!-- visionneuse stories -->
+<div class="sv" id="sv" hidden>
+  <div class="sv-box">
+    <div class="sv-bars"></div>
+    <div class="sv-head"><img class="sv-av" alt=""><b class="sv-name"></b><button class="sv-x" type="button" aria-label="Close">×</button></div>
+    <img class="sv-img" alt="">
+    <video class="sv-vid" playsinline muted preload="auto"></video>
+    <button class="sv-zone prev" type="button" aria-label="Previous"></button>
+    <button class="sv-zone next" type="button" aria-label="Next"></button>
+  </div>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
