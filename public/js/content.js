@@ -54,7 +54,7 @@ window.SLUTZ = {
   join: { poster: "assets/img/recrutement.webp" },
 
   sound: {
-    music: "assets/audio/slutz-montagem.mp3",
+    music: "assets/audio/slutz-night-pulse.mp3",
     altMusic: "assets/audio/slutz-alcoholic-2.mp3",  // son du bouton « Are you alcoholic? » (TikTok d'Alex), remplace la musique quand on tape dessus
     altVolume: .6,      // phonk + EDM voix de meuf (version B choisie par Alex), boucle avec fondu 1 s
     musicVolume: .6,
