@@ -503,3 +503,29 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:860px){.intro .in-alt{height:32px;padding:0 12px;font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.intro .in-alt{opacity:1;transform:none;transition:none}}
 @media (max-width:860px){.intro .in-logo{width:min(36vw,185px)}}
+
+/* ---------- bouton doré « ร่วมทีมกับเรา » (rejoins la team) dans la barre du haut (v30) ---------- */
+.top-l{display:flex;align-items:center;gap:10px}
+.top-brk{display:none}
+.join-btn{position:relative;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:99px;cursor:pointer;white-space:nowrap;overflow:hidden;
+  font:800 14px "Noto Sans Thai",var(--body,sans-serif);color:#2a1500;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff2b8 0%,#ffd45a 38%,#e7a823 70%,#b8780f 100%);border:1px solid #fff0a8;
+  box-shadow:0 3px 0 #8a5608,0 0 0 1px rgba(255,214,90,.35),0 0 18px 2px rgba(255,196,60,.75),0 0 42px -4px rgba(255,170,30,.8);
+  text-shadow:0 1px 0 rgba(255,255,255,.55);transform:translateY(-2px);animation:joinGlow 2.2s ease-in-out infinite}
+.join-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:joinShine 2.8s ease-in-out infinite}
+.join-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #8a5608,0 0 14px 1px rgba(255,196,60,.7)}
+@keyframes joinGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@keyframes joinShine{0%,55%{left:-60%}100%{left:130%}}
+.lb.single .lb-nav,.lb.single .lb-count{display:none}
+@media (max-width:1100px){
+  .top{flex-wrap:wrap;row-gap:10px}
+  .top-l{display:contents}
+  .top-brk{display:block;order:3;flex-basis:100%;height:0}
+  .join-btn{order:4;margin:0 auto}
+}
+@media (max-width:860px){
+  .join-btn{height:34px;padding:0 16px;font-size:13px}
+  .top::before{height:calc(112px + env(safe-area-inset-top,0px))}
+  html{scroll-padding-top:120px}
+}
+@media (prefers-reduced-motion:reduce){.join-btn,.join-btn::after{animation:none}}

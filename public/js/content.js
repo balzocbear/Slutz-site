@@ -49,6 +49,10 @@ window.SLUTZ = {
   },
 
   /* ---------- SON ---------- */
+  /* ---------- RECRUTEMENT ----------
+     Bouton doré « ร่วมทีมกับเรา » dans la barre du haut : ouvre cette affiche en grand. Vide = pas de bouton. */
+  join: { poster: "assets/img/recrutement.webp" },
+
   sound: {
     music: "assets/audio/slutz-montagem.mp3",
     altMusic: "assets/audio/slutz-alcoholic-2.mp3",  // son du bouton « Are you alcoholic? » (TikTok d'Alex), remplace la musique quand on tape dessus

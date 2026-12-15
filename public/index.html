@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@400;500;700;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=29">
+<link rel="stylesheet" href="css/style.css?v=30">
 <script>try{ if(sessionStorage.getItem('slz-in')) document.documentElement.classList.add('in'); }catch(e){}</script>
 </head>
 <body>
@@ -45,7 +45,10 @@
 
 <!-- 2. EN-TÊTE -->
 <header class="top">
-  <a class="live promo-btn chip" id="promoBtn" href="#promos"><i aria-hidden="true"></i><span data-t="promoBtn"></span></a>
+  <div class="top-l">
+    <a class="live promo-btn chip" id="promoBtn" href="#promos"><i aria-hidden="true"></i><span data-t="promoBtn"></span></a>
+    <button class="join-btn" id="joinBtn" type="button" lang="th" aria-haspopup="dialog">ร่วมทีมกับเรา</button>
+  </div>
   <nav class="pill" aria-label="Menu">
     <a href="#bar" data-t="navBar"></a>
     <a href="#promos" data-t="navNights"></a>
@@ -64,6 +67,7 @@
     </div>
     <button class="snd chip" type="button" data-snd aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
   </div>
+  <i class="top-brk" aria-hidden="true"></i>
 </header>
 
 <!-- barre du bas (téléphone) -->
@@ -210,7 +214,7 @@
   </div>
 </div>
 
-<script src="js/content.js?v=29"></script>
-<script src="js/main.js?v=29"></script>
+<script src="js/content.js?v=30"></script>
+<script src="js/main.js?v=30"></script>
 </body>
 </html>

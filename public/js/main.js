@@ -194,7 +194,7 @@ safe(() => { const b = $('#altBtn'); if (!b) return; if (!alt){ b.hidden = true;
 });
 document.addEventListener('click', e => {
   const el = e.target.closest('a,button'); if (!el || el.matches('[data-snd]')) return;
-  sfx(el.closest('.promo-in,.promo-btn,.bub,#phone,#altBtn,#inAlt') ? 'clink' : el.closest('.gcard,.bento figure') ? 'open' : el.closest('[data-lang],.lang-btn') ? 'scratch' : el.closest('.btn') ? 'open' : 'tap');
+  sfx(el.closest('.promo-in,.promo-btn,.bub,#phone,#altBtn,#inAlt,#joinBtn') ? 'clink' : el.closest('.gcard,.bento figure') ? 'open' : el.closest('[data-lang],.lang-btn') ? 'scratch' : el.closest('.btn') ? 'open' : 'tap');
 }, true);
 
 /* ---------- intro ---------- */
@@ -311,11 +311,14 @@ function photos(){
 /* visionneuse photos */
 const LB = { list: [], i: 0 };
 function lb(list, i){ LB.list = list; LB.i = i; $('#lb').hidden = false; document.body.style.overflow = 'hidden'; lbShow(); }
-function lbShow(){ const n = LB.list.length; LB.i = (LB.i + n) % n; const it = LB.list[LB.i], v = $('#lb video'), im = $('#lb img');
+function lbShow(){ const n = LB.list.length; LB.i = (LB.i + n) % n; $('#lb').classList.toggle('single', n < 2); const it = LB.list[LB.i], v = $('#lb video'), im = $('#lb img');
   if (/\.mp4$/i.test(it)){ im.hidden = true; v.hidden = false; if (v.getAttribute('src') !== it){ v.poster = it.replace(/\.mp4$/i, '.webp'); v.src = it; } v.muted = true; v.play().catch(() => {}); }
   else { v.pause(); v.hidden = true; v.removeAttribute('src'); im.hidden = false; im.src = it; } $('.lb-count').textContent = `${LB.i + 1} / ${n}`; }
 function lbClose(){ const v = $('#lb video'); v.pause(); v.removeAttribute('src'); v.load(); $('#lb').hidden = true; document.body.style.overflow = ''; }
 $('.lb-x').addEventListener('click', lbClose);
+/* bouton doré « ร่วมทีมกับเรา » : ouvre l'affiche de recrutement en grand */
+safe(() => { const b = $('#joinBtn'), src = (C.join || {}).poster; if (!b) return; if (!src){ b.hidden = true; return; }
+  b.addEventListener('click', () => lb([src], 0)); });
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb') lbClose(); });
 $('.lb-nav.prev').addEventListener('click', () => { LB.i--; lbShow(); });
 $('.lb-nav.next').addEventListener('click', () => { LB.i++; lbShow(); });
