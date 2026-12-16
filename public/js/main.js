@@ -78,6 +78,7 @@ function fxLoop(){
 }
 function fxGo(){ if (!FX.run){ FX.run = true; requestAnimationFrame(fxLoop); } }
 function burst(el, big){
+  if (matchMedia("(min-width:821px) and (hover:hover)").matches) return; /* pas de confettis sur PC : ça ramait */
   if (FX.calm) return; fxCanvas();
   const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
   const x = r.left + r.width / 2, y = r.top + r.height / 2, small = innerWidth < 700;
@@ -91,7 +92,7 @@ function burst(el, big){
 }
 /* traînée d'étincelles néon qui suit la souris ou le doigt */
 (function trail(){
-  if (FX.calm) return;
+  if (FX.calm || matchMedia("(min-width:821px) and (hover:hover)").matches) return;
   let last = 0;
   const add = (x, y) => { const now = performance.now(); if (now - last < 24 || FX.ps.length > 160) return; last = now; fxCanvas();
     for (let i = 0; i < 2; i++) FX.ps.push({ x: x + (Math.random() - .5) * 8, y: y + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 1.4, vy: -Math.random() * 1.2,
