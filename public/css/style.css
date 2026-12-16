@@ -553,3 +553,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 .dm-cat p{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-weight:700;font-size:15px;text-transform:uppercase}
 .dm-cat p b{color:var(--cyan);flex:none}
 .dm-note{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+
+/* PC : moins de calculs graphiques (fond fixe, pas de verre flouté) pour éviter le ralenti sur grand écran */
+@media (min-width:821px) and (hover:hover){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .blob{filter:none;animation:none!important;will-change:auto;-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent)}
+}
