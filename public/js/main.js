@@ -237,7 +237,7 @@ function intro(){
   let sndTouched = false;
   $('[data-snd]', box).addEventListener('click', () => { sndTouched = true; });
   const leave = btn => {
-    safe(() => burst(btn, 1));                                             /* explosion néon */
+    /* plus de confettis à l'entrée (demande d'Alex) */
     box.classList.add('out'); document.body.style.overflow = '';
     try { sessionStorage.setItem('slz-in', '1'); } catch (e) {}
     setTimeout(() => { if (v.isConnected) v.pause(); box.remove(); }, 1000);
