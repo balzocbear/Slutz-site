@@ -52,8 +52,9 @@ window.SLUTZ = {
   /* ---------- RECRUTEMENT ----------
      Bouton doré « ร่วมทีมกับเรา » dans la barre du haut : ouvre cette affiche en grand. Vide = pas de bouton. */
   join: { poster: "assets/img/recrutement.webp" },
-  /* Menu des boissons : une image par langue (vide = l'anglais s'affiche) */
-  menu: { en: "assets/img/menu-en.webp", th: "", ko: "", ja: "", zh: "" },
+  /* Menu des boissons : traduit selon la langue du site. Chaque ligne = [nom, prix en THB].
+     Nom simple = marque (pas traduite) ; { en, ko, ja, zh, th } = traduit. */
+  drinkMenu: [{"cat": {"en": "Soft drinks", "ko": "소프트드링크", "ja": "ソフトドリンク", "zh": "软饮", "th": "ซอฟต์ดริ้งก์"}, "items": [[{"en": "Water", "ko": "물", "ja": "お水", "zh": "水", "th": "น้ำเปล่า"}, 70], [{"en": "Juice (apple, orange, cranberry)", "ko": "주스 (사과, 오렌지, 크랜베리)", "ja": "ジュース（りんご・オレンジ・クランベリー）", "zh": "果汁（苹果、橙子、蔓越莓）", "th": "น้ำผลไม้ (แอปเปิ้ล, ส้ม, แครนเบอร์รี่)"}, 80], [{"en": "Coca-Cola (original, light, zero)", "ko": "코카콜라 (오리지널, 라이트, 제로)", "ja": "コカ・コーラ（オリジナル・ライト・ゼロ）", "zh": "可口可乐（原味、轻怡、零度）", "th": "โคคา-โคล่า (ออริจินัล, ไลท์, ซีโร่)"}, 80], [{"en": "Sprite, soda, Singha lemon soda", "ko": "스프라이트, 소다, 싱하 레몬 소다", "ja": "スプライト、ソーダ、シンハー レモンソーダ", "zh": "雪碧、苏打水、胜狮柠檬苏打", "th": "สไปรท์, โซดา, สิงห์ เลมอน โซดา"}, 80], [{"en": "Schweppes (tonic, lemon, ginger ale)", "ko": "슈웹스 (토닉, 레몬, 진저에일)", "ja": "シュウェップス（トニック・レモン・ジンジャーエール）", "zh": "怡泉（汤力水、柠檬、姜汁汽水）", "th": "ชเวปส์ (โทนิค, เลมอน, จินเจอร์เอล)"}, 80], ["M-150", 80]]}, {"cat": {"en": "Beers", "ko": "맥주", "ja": "ビール", "zh": "啤酒", "th": "เบียร์"}, "items": [[{"en": "Heineken (classic, zero)", "ko": "하이네켄 (클래식, 제로)", "ja": "ハイネケン（クラシック・ゼロ）", "zh": "喜力（经典、零度）", "th": "ไฮเนเก้น (คลาสสิก, ซีโร่)"}, 120], [{"en": "San Mig (light, zero)", "ko": "산미구엘 (라이트, 제로)", "ja": "サンミゲル（ライト・ゼロ）", "zh": "生力（轻啤、零度）", "th": "ซานมิเกล (ไลท์, ซีโร่)"}, 120], ["Singha, Tiger, Leo, Chang, My Beer", 120], [{"en": "SPY (classic, red)", "ko": "스파이 (클래식, 레드)", "ja": "SPY（クラシック・レッド）", "zh": "SPY（经典、红）", "th": "สปาย (คลาสสิก, เรด)"}, 160], ["Smirnoff Ice", 160], [{"en": "Strongbow cider", "ko": "스트롱보우 사이다", "ja": "ストロングボウ サイダー", "zh": "强弓苹果酒", "th": "สตรองโบว์ ไซเดอร์"}, 220], [{"en": "Thatcher cider", "ko": "대처스 사이다", "ja": "サッチャーズ サイダー", "zh": "撒切尔苹果酒", "th": "แทตเชอร์ ไซเดอร์"}, 220]]}, {"cat": {"en": "Cocktails", "ko": "칵테일", "ja": "カクテル", "zh": "鸡尾酒", "th": "ค็อกเทล"}, "items": [["White / Black Russian", 200], ["Long Island", 250], ["Margarita", 250], ["Mai Thai", 250], ["Mojito", 250], ["Espresso Martini", 250], ["Piña Colada", 250]]}, {"cat": {"en": "Whiskey", "ko": "위스키", "ja": "ウイスキー", "zh": "威士忌", "th": "วิสกี้"}, "items": [["100 Pipers", 100], ["Blend 285", 100], ["Regency", 140], ["Jim Beam", 145], ["Johnnie Walker Red", 150], ["Jameson", 150], ["J&B", 150], ["Canadian Club", 150], ["Jack Daniel's", 160], ["Chivas", 170], ["Johnnie Walker Black", 170], ["Hennessy", 220], ["Hennessy VSOP", 240]]}, {"cat": {"en": "Rum", "ko": "럼", "ja": "ラム", "zh": "朗姆酒", "th": "รัม"}, "items": [["Hong Thong", 100], ["SangSom", 100], ["Havana Club", 140], [{"en": "Captain Morgan (dark, gold)", "ko": "캡틴 모건 (다크, 골드)", "ja": "キャプテン・モルガン（ダーク・ゴールド）", "zh": "摩根船长（黑、金）", "th": "กัปตันมอร์แกน (ดาร์ก, โกลด์)"}, 140], ["Campari", 140], ["Bundaberg", 140], ["Malibu", 140], [{"en": "Bacardi (black, white)", "ko": "바카디 (블랙, 화이트)", "ja": "バカルディ（ブラック・ホワイト）", "zh": "百加得（黑、白）", "th": "บาคาร์ดี (แบล็ก, ไวท์)"}, 150]]}, {"cat": {"en": "Gin", "ko": "진", "ja": "ジン", "zh": "金酒", "th": "จิน"}, "items": [["Gilbey's", 140], ["Gordon's", 150], ["Bombay", 180]]}, {"cat": {"en": "Vodka", "ko": "보드카", "ja": "ウォッカ", "zh": "伏特加", "th": "วอดก้า"}, "items": [[{"en": "Vodka", "ko": "보드카", "ja": "ウォッカ", "zh": "伏特加", "th": "วอดก้า"}, 140], ["Smirnoff", 150], ["Absolut", 150], ["Grey Goose", 200]]}, {"cat": {"en": "Spirits", "ko": "리큐어", "ja": "リキュール", "zh": "利口酒", "th": "สุราและลิเคียวร์"}, "items": [["Kahlúa", 140], ["Southern Comfort", 145], ["Baileys", 150], ["Ricard", 150]]}, {"cat": {"en": "Shots", "ko": "샷", "ja": "ショット", "zh": "子弹杯", "th": "ช็อต"}, "items": [["Tequila El Toro", 140], [{"en": "Sambuca (black, white)", "ko": "삼부카 (블랙, 화이트)", "ja": "サンブーカ（ブラック・ホワイト）", "zh": "杉布卡（黑、白）", "th": "ซัมบูกา (แบล็ก, ไวท์)"}, 150], ["Tequila Rose", 150], ["Chak Wao", 160], ["Blowjob", 160], ["Fireball", 160], ["B52", 170], ["Jägermeister", 170], ["Jägerbomb", 170]]}, {"cat": {"en": "Wine", "ko": "와인", "ja": "ワイン", "zh": "葡萄酒", "th": "ไวน์"}, "items": [[{"en": "Red wine", "ko": "레드 와인", "ja": "赤ワイン", "zh": "红葡萄酒", "th": "ไวน์แดง"}, 180], [{"en": "White wine", "ko": "화이트 와인", "ja": "白ワイン", "zh": "白葡萄酒", "th": "ไวน์ขาว"}, 180]]}],
 
   sound: {
     music: "assets/audio/slutz-night-pulse.mp3",
@@ -130,7 +131,7 @@ window.SLUTZ = {
     en: {
       introLine: "Soi 6 · Pattaya · 20+", enter: "Let's party", skip: "Skip", sound: "Sound",
       navBar: "The Bar", navGirls: "Girls", navStories: "Videos", navNights: "Promos", navFind: "Find us",
-      altBtn: "Are you alcoholic? 🍺 Tap me", altBtnOn: "🍺 Drunk mode ON · tap to stop", promoBtn: "PROMOTION", menuBtn: "Menu", openNow: "Open now", closedNow: "Closed", opensAt: "opens", closesAt: "till", thaiTime: "Thai time",
+      altBtn: "Are you alcoholic? 🍺 Tap me", altBtnOn: "🍺 Drunk mode ON · tap to stop", promoBtn: "PROMOTION", menuBtn: "Menu", menuTitle: "Drink menu", menuNote: "Prices in THB", openNow: "Open now", closedNow: "Closed", opensAt: "opens", closesAt: "till", thaiTime: "Thai time",
       tagline: "Soi 6's *wildest* party bar.",
       heroSub: "Neon, loud music, cold drinks and the cutest crew on Soi 6. Come say hi, stay for the party.",
       ctaGirls: "Meet the girls", ctaFind: "Find us",
@@ -148,7 +149,7 @@ window.SLUTZ = {
     ko: {
       introLine: "소이 6 · 파타야 · 20+", enter: "파티 시작", skip: "건너뛰기", sound: "사운드",
       navBar: "바", navGirls: "걸즈", navStories: "영상", navNights: "프로모션", navFind: "오시는 길",
-      altBtn: "술꾼이세요? 🍺 눌러봐", altBtnOn: "🍺 취함 모드 ON · 끄기", promoBtn: "프로모션", menuBtn: "메뉴", openNow: "영업 중", closedNow: "영업 종료", opensAt: "오픈", closesAt: "까지", thaiTime: "태국 시간",
+      altBtn: "술꾼이세요? 🍺 눌러봐", altBtnOn: "🍺 취함 모드 ON · 끄기", promoBtn: "프로모션", menuBtn: "메뉴", menuTitle: "드링크 메뉴", menuNote: "가격 단위: 바트(THB)", openNow: "영업 중", closedNow: "영업 종료", opensAt: "오픈", closesAt: "까지", thaiTime: "태국 시간",
       tagline: "소이 6에서 가장 *핫한* 파티 바.",
       heroSub: "네온, 큰 음악, 시원한 술, 그리고 소이 6에서 제일 귀여운 걸즈. 인사하러 왔다가 파티까지 즐기세요.",
       ctaGirls: "걸즈 보기", ctaFind: "오시는 길",
@@ -166,7 +167,7 @@ window.SLUTZ = {
     ja: {
       introLine: "ソイ6 · パタヤ · 20+", enter: "パーティーへ", skip: "スキップ", sound: "サウンド",
       navBar: "バー", navGirls: "ガールズ", navStories: "動画", navNights: "プロモ", navFind: "アクセス",
-      altBtn: "お酒好き？🍺 タップ", altBtnOn: "🍺 酔っぱらいモード ON · 止める", promoBtn: "プロモーション", menuBtn: "メニュー", openNow: "営業中", closedNow: "営業時間外", opensAt: "開店", closesAt: "まで", thaiTime: "タイ時間",
+      altBtn: "お酒好き？🍺 タップ", altBtnOn: "🍺 酔っぱらいモード ON · 止める", promoBtn: "プロモーション", menuBtn: "メニュー", menuTitle: "ドリンクメニュー", menuNote: "価格はタイバーツ（THB）", openNow: "営業中", closedNow: "営業時間外", opensAt: "開店", closesAt: "まで", thaiTime: "タイ時間",
       tagline: "ソイ6でいちばん*アツい*パーティーバー。",
       heroSub: "ネオン、大音量の音楽、冷たいドリンク、そしてソイ6でいちばんかわいいガールズ。挨拶に来て、そのままパーティーへ。",
       ctaGirls: "ガールズを見る", ctaFind: "アクセス",
@@ -184,7 +185,7 @@ window.SLUTZ = {
     zh: {
       introLine: "Soi 6 · 芭提雅 · 20+", enter: "开始派对", skip: "跳过", sound: "声音",
       navBar: "酒吧", navGirls: "美女", navStories: "视频", navNights: "优惠", navFind: "位置",
-      altBtn: "你是酒鬼吗？🍺 点我", altBtnOn: "🍺 醉酒模式 开 · 点击关闭", promoBtn: "优惠活动", menuBtn: "菜单", openNow: "营业中", closedNow: "已打烊", opensAt: "开门", closesAt: "至", thaiTime: "泰国时间",
+      altBtn: "你是酒鬼吗？🍺 点我", altBtnOn: "🍺 醉酒模式 开 · 点击关闭", promoBtn: "优惠活动", menuBtn: "菜单", menuTitle: "酒水单", menuNote: "价格单位：泰铢（THB）", openNow: "营业中", closedNow: "已打烊", opensAt: "开门", closesAt: "至", thaiTime: "泰国时间",
       tagline: "Soi 6 最*疯狂*的派对酒吧。",
       heroSub: "霓虹灯、劲爆音乐、冰爽饮品，还有 Soi 6 最可爱的美女们。来打个招呼，留下来一起嗨。",
       ctaGirls: "看看美女", ctaFind: "怎么来",
@@ -202,7 +203,7 @@ window.SLUTZ = {
     th: {
       introLine: "ซอย 6 · พัทยา · 20+", enter: "ไปปาร์ตี้กัน", skip: "ข้าม", sound: "เสียง",
       navBar: "บาร์", navGirls: "สาวๆ", navStories: "วิดีโอ", navNights: "โปรโมชั่น", navFind: "แผนที่",
-      altBtn: "คอทองแดงมั้ย? 🍺 กดเลย", altBtnOn: "🍺 โหมดเมา ON · กดเพื่อปิด", promoBtn: "โปรโมชั่น", menuBtn: "เมนู", openNow: "เปิดอยู่", closedNow: "ปิด", opensAt: "เปิด", closesAt: "ถึง", thaiTime: "เวลาไทย",
+      altBtn: "คอทองแดงมั้ย? 🍺 กดเลย", altBtnOn: "🍺 โหมดเมา ON · กดเพื่อปิด", promoBtn: "โปรโมชั่น", menuBtn: "เมนู", menuTitle: "เมนูเครื่องดื่ม", menuNote: "ราคาเป็นบาท (THB)", openNow: "เปิดอยู่", closedNow: "ปิด", opensAt: "เปิด", closesAt: "ถึง", thaiTime: "เวลาไทย",
       tagline: "บาร์ปาร์ตี้ที่ *มันส์* ที่สุดในซอย 6",
       heroSub: "นีออน เพลงดัง เครื่องดื่มเย็นๆ และสาวๆ น่ารักที่สุดในซอย 6 แวะมาทักทาย แล้วอยู่ปาร์ตี้กัน",
       ctaGirls: "ดูสาวๆ", ctaFind: "แผนที่",

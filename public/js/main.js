@@ -320,8 +320,14 @@ $('.lb-x').addEventListener('click', lbClose);
 safe(() => { const b = $('#joinBtn'), src = (C.join || {}).poster; if (!b) return; if (!src){ b.hidden = true; return; }
   b.addEventListener('click', () => lb([src], 0)); });
 /* bouton « Menu » : ouvre le menu des boissons dans la langue du site (repli anglais) */
-safe(() => { const b = $('#menuBtn'), m = C.menu || {}; if (!b || !m.en) return; b.hidden = false;
-  b.addEventListener('click', () => lb([m[lang] || m.en], 0)); });
+safe(() => { const b = $('#menuBtn'), M = C.drinkMenu || [], d = $('#dmenu'); if (!b || !M.length) return; b.hidden = false;
+  const tr = v => typeof v === 'string' ? v : (v[lang] || v.en);
+  const draw = () => { $('#dmCols').innerHTML = M.map(c => `<section class="dm-cat"><h3>${esc(tr(c.cat))}</h3>${c.items.map(([n, p]) => `<p><span>${esc(tr(n))}</span><b>${p}</b></p>`).join('')}</section>`).join(''); };
+  const close = () => { d.hidden = true; document.body.style.overflow = ''; };
+  b.addEventListener('click', () => { draw(); d.hidden = false; d.scrollTop = 0; document.body.style.overflow = 'hidden'; });
+  $('.dm-x').addEventListener('click', close);
+  d.addEventListener('click', e => { if (e.target === d) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) close(); }); });
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb') lbClose(); });
 $('.lb-nav.prev').addEventListener('click', () => { LB.i--; lbShow(); });
 $('.lb-nav.next').addEventListener('click', () => { LB.i++; lbShow(); });

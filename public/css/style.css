@@ -540,3 +540,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .menu-btn[hidden]{display:none}
 @media (max-width:1100px){.menu-btn{order:4;margin:0 auto 0 8px}.join-btn{margin:0 0 0 auto}}
 @media (max-width:860px){.menu-btn{height:34px;padding:0 14px;font-size:11px}}
+
+/* menu des boissons traduit (v34) */
+.dmenu{position:fixed;inset:0;z-index:200;overflow-y:auto;background:rgba(6,2,14,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(70px + env(safe-area-inset-top,0px)) 18px 50px}
+.dmenu[hidden]{display:none}
+.dm-x{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;color:#fff;background:var(--glass);border:1px solid var(--line);cursor:pointer;z-index:2}
+.dm-in{max-width:1100px;margin:0 auto}
+.dm-t{font:900 clamp(34px,8vw,72px)/1 var(--disp);text-align:center;text-transform:uppercase;margin-bottom:28px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dm-cols{columns:3 300px;column-gap:40px}
+.dm-cat{break-inside:avoid;margin-bottom:26px}
+.dm-cat h3{display:inline-block;font:900 20px var(--disp);text-transform:uppercase;letter-spacing:.03em;color:#fff;background:#4f9aa6;padding:4px 18px 4px 10px;border-radius:0 99px 99px 0;margin-bottom:10px}
+.dm-cat p{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-weight:700;font-size:15px;text-transform:uppercase}
+.dm-cat p b{color:var(--cyan);flex:none}
+.dm-note{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
