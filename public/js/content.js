@@ -79,7 +79,13 @@ window.SLUTZ = {
     { src: "assets/girls/girl-05.webp", thumb: "assets/girls/girl-05-s.webp", name: "" },
     { src: "assets/girls/girl-06.webp", thumb: "assets/girls/girl-06-s.webp", name: "" },
     { src: "assets/girls/girl-07.webp", thumb: "assets/girls/girl-07-s.webp", name: "" },
-    { src: "assets/girls/girl-08.webp", thumb: "assets/girls/girl-08-s.webp", name: "" }
+    { src: "assets/girls/girl-08.webp", thumb: "assets/girls/girl-08-s.webp", name: "" },
+    { src: "assets/girls/girl-09.webp", thumb: "assets/girls/girl-09-s.webp", name: "" },
+    { src: "assets/girls/girl-10.webp", thumb: "assets/girls/girl-10-s.webp", name: "" },
+    { src: "assets/girls/girl-11.webp", thumb: "assets/girls/girl-11-s.webp", name: "" },
+    { src: "assets/girls/girl-12.webp", thumb: "assets/girls/girl-12-s.webp", name: "" },
+    { src: "assets/girls/girl-13.webp", thumb: "assets/girls/girl-13-s.webp", name: "" },
+    { src: "assets/girls/girl-14.webp", thumb: "assets/girls/girl-14-s.webp", name: "" }
   ],
 
   /* ---------- STORIES ----------
@@ -87,9 +93,11 @@ window.SLUTZ = {
      Pour une vidéo : { video: "assets/stories/story-01.mp4", poster: "assets/stories/story-01.webp", label: "Party" } */
   stories: [   // section VIDÉOS (vidéos d'Alex, sans son : la musique du site joue)
     { video: "assets/videos/video-4.mp4", poster: "assets/videos/video-4.webp", label: "Tonight" },
-    { video: "assets/videos/video-2.mp4", poster: "assets/videos/video-2.webp", label: "Hello" },
     { video: "assets/videos/video-3.mp4", poster: "assets/videos/video-3.webp", label: "Bar" },
-    { video: "assets/videos/video-1.mp4", poster: "assets/videos/video-1.webp", label: "Shots" }
+    { video: "assets/videos/video-1.mp4", poster: "assets/videos/video-1.webp", label: "Shots" },
+    { video: "assets/videos/video-5.mp4", poster: "assets/videos/video-5.webp", label: "Slutz" },
+    { video: "assets/videos/video-6.mp4", poster: "assets/videos/video-6.webp", label: "Soi 6" },
+    { video: "assets/videos/video-7.mp4", poster: "assets/videos/video-7.webp", label: "Party" }
   ],
 
   /* ---------- SOIRÉES / PROMOS ----------
