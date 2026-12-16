@@ -83,7 +83,10 @@ window.SLUTZ = {
     { video: "assets/videos/video-4.mp4", poster: "assets/videos/video-4.webp", label: "Tonight" },
     { video: "assets/videos/video-2.mp4", poster: "assets/videos/video-2.webp", label: "Hello" },
     { video: "assets/videos/video-3.mp4", poster: "assets/videos/video-3.webp", label: "Bar" },
-    { video: "assets/videos/video-1.mp4", poster: "assets/videos/video-1.webp", label: "Shots" }
+    { video: "assets/videos/video-1.mp4", poster: "assets/videos/video-1.webp", label: "Shots" },
+    { video: "assets/videos/video-5.mp4", poster: "assets/videos/video-5.webp", label: "Bucket" },
+    { video: "assets/videos/video-6.mp4", poster: "assets/videos/video-6.webp", label: "Cheers" },
+    { video: "assets/videos/video-7.mp4", poster: "assets/videos/video-7.webp", label: "Hi there" }
   ],
 
   /* ---------- SOIRÉES / PROMOS ----------
