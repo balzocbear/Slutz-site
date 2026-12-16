@@ -319,6 +319,9 @@ $('.lb-x').addEventListener('click', lbClose);
 /* bouton doré « ร่วมทีมกับเรา » : ouvre l'affiche de recrutement en grand */
 safe(() => { const b = $('#joinBtn'), src = (C.join || {}).poster; if (!b) return; if (!src){ b.hidden = true; return; }
   b.addEventListener('click', () => lb([src], 0)); });
+/* bouton « Menu » : ouvre le menu des boissons dans la langue du site (repli anglais) */
+safe(() => { const b = $('#menuBtn'), m = C.menu || {}; if (!b || !m.en) return; b.hidden = false;
+  b.addEventListener('click', () => lb([m[lang] || m.en], 0)); });
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb') lbClose(); });
 $('.lb-nav.prev').addEventListener('click', () => { LB.i--; lbShow(); });
 $('.lb-nav.next').addEventListener('click', () => { LB.i++; lbShow(); });

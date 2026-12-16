@@ -52,6 +52,8 @@ window.SLUTZ = {
   /* ---------- RECRUTEMENT ----------
      Bouton doré « ร่วมทีมกับเรา » dans la barre du haut : ouvre cette affiche en grand. Vide = pas de bouton. */
   join: { poster: "assets/img/recrutement.webp" },
+  /* Menu des boissons : une image par langue (vide = l'anglais s'affiche) */
+  menu: { en: "assets/img/menu-en.webp", th: "", ko: "", ja: "", zh: "" },
 
   sound: {
     music: "assets/audio/slutz-night-pulse.mp3",
@@ -128,7 +130,7 @@ window.SLUTZ = {
     en: {
       introLine: "Soi 6 · Pattaya · 20+", enter: "Let's party", skip: "Skip", sound: "Sound",
       navBar: "The Bar", navGirls: "Girls", navStories: "Videos", navNights: "Promos", navFind: "Find us",
-      altBtn: "Are you alcoholic? 🍺 Tap me", altBtnOn: "🍺 Drunk mode ON · tap to stop", promoBtn: "PROMOTION", openNow: "Open now", closedNow: "Closed", opensAt: "opens", closesAt: "till", thaiTime: "Thai time",
+      altBtn: "Are you alcoholic? 🍺 Tap me", altBtnOn: "🍺 Drunk mode ON · tap to stop", promoBtn: "PROMOTION", menuBtn: "Menu", openNow: "Open now", closedNow: "Closed", opensAt: "opens", closesAt: "till", thaiTime: "Thai time",
       tagline: "Soi 6's *wildest* party bar.",
       heroSub: "Neon, loud music, cold drinks and the cutest crew on Soi 6. Come say hi, stay for the party.",
       ctaGirls: "Meet the girls", ctaFind: "Find us",
@@ -146,7 +148,7 @@ window.SLUTZ = {
     ko: {
       introLine: "소이 6 · 파타야 · 20+", enter: "파티 시작", skip: "건너뛰기", sound: "사운드",
       navBar: "바", navGirls: "걸즈", navStories: "영상", navNights: "프로모션", navFind: "오시는 길",
-      altBtn: "술꾼이세요? 🍺 눌러봐", altBtnOn: "🍺 취함 모드 ON · 끄기", promoBtn: "프로모션", openNow: "영업 중", closedNow: "영업 종료", opensAt: "오픈", closesAt: "까지", thaiTime: "태국 시간",
+      altBtn: "술꾼이세요? 🍺 눌러봐", altBtnOn: "🍺 취함 모드 ON · 끄기", promoBtn: "프로모션", menuBtn: "메뉴", openNow: "영업 중", closedNow: "영업 종료", opensAt: "오픈", closesAt: "까지", thaiTime: "태국 시간",
       tagline: "소이 6에서 가장 *핫한* 파티 바.",
       heroSub: "네온, 큰 음악, 시원한 술, 그리고 소이 6에서 제일 귀여운 걸즈. 인사하러 왔다가 파티까지 즐기세요.",
       ctaGirls: "걸즈 보기", ctaFind: "오시는 길",
@@ -164,7 +166,7 @@ window.SLUTZ = {
     ja: {
       introLine: "ソイ6 · パタヤ · 20+", enter: "パーティーへ", skip: "スキップ", sound: "サウンド",
       navBar: "バー", navGirls: "ガールズ", navStories: "動画", navNights: "プロモ", navFind: "アクセス",
-      altBtn: "お酒好き？🍺 タップ", altBtnOn: "🍺 酔っぱらいモード ON · 止める", promoBtn: "プロモーション", openNow: "営業中", closedNow: "営業時間外", opensAt: "開店", closesAt: "まで", thaiTime: "タイ時間",
+      altBtn: "お酒好き？🍺 タップ", altBtnOn: "🍺 酔っぱらいモード ON · 止める", promoBtn: "プロモーション", menuBtn: "メニュー", openNow: "営業中", closedNow: "営業時間外", opensAt: "開店", closesAt: "まで", thaiTime: "タイ時間",
       tagline: "ソイ6でいちばん*アツい*パーティーバー。",
       heroSub: "ネオン、大音量の音楽、冷たいドリンク、そしてソイ6でいちばんかわいいガールズ。挨拶に来て、そのままパーティーへ。",
       ctaGirls: "ガールズを見る", ctaFind: "アクセス",
@@ -182,7 +184,7 @@ window.SLUTZ = {
     zh: {
       introLine: "Soi 6 · 芭提雅 · 20+", enter: "开始派对", skip: "跳过", sound: "声音",
       navBar: "酒吧", navGirls: "美女", navStories: "视频", navNights: "优惠", navFind: "位置",
-      altBtn: "你是酒鬼吗？🍺 点我", altBtnOn: "🍺 醉酒模式 开 · 点击关闭", promoBtn: "优惠活动", openNow: "营业中", closedNow: "已打烊", opensAt: "开门", closesAt: "至", thaiTime: "泰国时间",
+      altBtn: "你是酒鬼吗？🍺 点我", altBtnOn: "🍺 醉酒模式 开 · 点击关闭", promoBtn: "优惠活动", menuBtn: "菜单", openNow: "营业中", closedNow: "已打烊", opensAt: "开门", closesAt: "至", thaiTime: "泰国时间",
       tagline: "Soi 6 最*疯狂*的派对酒吧。",
       heroSub: "霓虹灯、劲爆音乐、冰爽饮品，还有 Soi 6 最可爱的美女们。来打个招呼，留下来一起嗨。",
       ctaGirls: "看看美女", ctaFind: "怎么来",
@@ -200,7 +202,7 @@ window.SLUTZ = {
     th: {
       introLine: "ซอย 6 · พัทยา · 20+", enter: "ไปปาร์ตี้กัน", skip: "ข้าม", sound: "เสียง",
       navBar: "บาร์", navGirls: "สาวๆ", navStories: "วิดีโอ", navNights: "โปรโมชั่น", navFind: "แผนที่",
-      altBtn: "คอทองแดงมั้ย? 🍺 กดเลย", altBtnOn: "🍺 โหมดเมา ON · กดเพื่อปิด", promoBtn: "โปรโมชั่น", openNow: "เปิดอยู่", closedNow: "ปิด", opensAt: "เปิด", closesAt: "ถึง", thaiTime: "เวลาไทย",
+      altBtn: "คอทองแดงมั้ย? 🍺 กดเลย", altBtnOn: "🍺 โหมดเมา ON · กดเพื่อปิด", promoBtn: "โปรโมชั่น", menuBtn: "เมนู", openNow: "เปิดอยู่", closedNow: "ปิด", opensAt: "เปิด", closesAt: "ถึง", thaiTime: "เวลาไทย",
       tagline: "บาร์ปาร์ตี้ที่ *มันส์* ที่สุดในซอย 6",
       heroSub: "นีออน เพลงดัง เครื่องดื่มเย็นๆ และสาวๆ น่ารักที่สุดในซอย 6 แวะมาทักทาย แล้วอยู่ปาร์ตี้กัน",
       ctaGirls: "ดูสาวๆ", ctaFind: "แผนที่",
