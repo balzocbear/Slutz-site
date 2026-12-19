@@ -125,7 +125,9 @@ function render(){
   hint.textContent = ready ? T('hint') : (loading ? T('loading') : T('hint'));
   card();
 }
+function front(){ stopT = true; cancelAnimationFrame(anim); clearTimeout(back); draw(0); spinMode(false); }
 function setGone(k, out){
+  front();
   out ? gone.add(k) : gone.delete(k);
   $$(`.bk-l[data-k="${k}"]`).forEach(l => l.classList.toggle('off', out));
   $$(`.bk-chip[data-k="${k}"]`).forEach(c => c.setAttribute('aria-pressed', !out));
@@ -135,8 +137,8 @@ function setGone(k, out){
 }
 sec.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || !sec.contains(t)) return;
-  if (t.classList.contains('bk-dot')){ if (dragged) return; open = t.dataset.k; snd('put'); card(); }
-  else if (t.classList.contains('bk-reset')){ if (!gone.size) return; [...gone].forEach(k => { gone.delete(k); $$(`[data-k="${k}"]`).forEach(x => x.classList.remove('off')); $$(`.bk-chip[data-k="${k}"]`).forEach(c => c.setAttribute('aria-pressed', true)); }); snd('reset'); card(); }
+  if (t.classList.contains('bk-dot')){ if (dragged) return; front(); open = t.dataset.k; snd('put'); card(); }
+  else if (t.classList.contains('bk-reset')){ front(); if (!gone.size) return; [...gone].forEach(k => { gone.delete(k); $$(`[data-k="${k}"]`).forEach(x => x.classList.remove('off')); $$(`.bk-chip[data-k="${k}"]`).forEach(c => c.setAttribute('aria-pressed', true)); }); snd('reset'); card(); }
   else if (t.classList.contains('bk-chip') || t.classList.contains('bk-tg')){ const k = t.dataset.k; if (t.classList.contains('bk-chip')) open = k; setGone(k, !gone.has(k)); }
   else if (t.id === 'bkAbout'){ open = 'bucket'; snd('put'); card(); }
 });
@@ -169,7 +171,7 @@ function later(){ clearTimeout(back); back = setTimeout(goFront, 1600); }
 function teaser(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const go = () => { const r = sec.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.bottom < innerHeight * .3) return false;
-    spinMode(true); let n = 0; const step = () => { if (stopT) return; draw(++n); if (n < N) anim = requestAnimationFrame(() => setTimeout(step, 22)); else spinMode(false); }; step(); return true; };
+    spinMode(true); let n = 0; const step = () => { if (stopT){ if (!dragged) goFront(); return; } draw(++n); if (n < N) anim = requestAnimationFrame(() => setTimeout(step, 22)); else spinMode(false); }; step(); return true; };
   if (go()) return;
   const t = () => { if (go()) removeEventListener('scroll', t); }; addEventListener('scroll', t, { passive: true });
 }
@@ -184,7 +186,7 @@ stage.addEventListener('pointermove', e => {
   if (!dragged){ if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - down.y)) return; dragged = true; spinMode(true); try { stage.setPointerCapture(e.pointerId); } catch (er) {} }
   draw(down.f - dx / stage.clientWidth * N * .9);
 });
-const up = e => { if (!down || (e && e.pointerId !== down.id)) return; down = null; if (dragged){ later(); setTimeout(() => { dragged = false; }, 50); } };
+const up = e => { if (!down || (e && e.pointerId !== down.id)) return; down = null; if (!dragged && stage.classList.contains('spin')) goFront(); if (dragged){ later(); setTimeout(() => { dragged = false; }, 50); } };
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('lostpointercapture', up);
 /* pavé tactile / molette horizontale (ou Maj + molette) : ne bloque jamais le défilement normal de la page */
 stage.addEventListener('wheel', e => {
