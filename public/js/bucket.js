@@ -89,7 +89,7 @@ const T = k => TX[lang()][k] ?? TX.en[k];
 const LAYERS = ['fan', 'bottle', 'peacock', 'umbrella', 'straws', 'candy'];
 const FILE = { fan: 'eventail', bottle: 'bouteille', peacock: 'paon', umbrella: 'ombrelle', straws: 'pailles', candy: 'bonbons' };
 const DOTS = { peacock: [16, 21], umbrella: [34, 27], bottle: [55, 16], straws: [85, 19], fan: [89, 37], candy: [48, 47], slush: [50, 66] };
-const SND_OUT = { bottle: 'clink', straws: 'pop', peacock: 'swish', umbrella: 'swish', fan: 'swish', candy: 'pop' };
+const SND_OUT = { bottle: 'clink', straws: 'out', peacock: 'out', umbrella: 'out', fan: 'out', candy: 'out' };
 const N = 48, BASE = 'assets/bucket/';
 const gone = new Set();
 let open = 'bucket';
@@ -102,6 +102,70 @@ $('.bk-dots', stage).innerHTML = Object.entries(DOTS).map(([k, [x, y]]) =>
 $('#bkChips').innerHTML = LAYERS.slice().sort((a, b) => Object.keys(DOTS).indexOf(a) - Object.keys(DOTS).indexOf(b))
   .map(k => `<button class="bk-chip" type="button" data-k="${k}" aria-pressed="true"></button>`).join('') +
   `<button class="bk-chip bk-reset" type="button" data-bk="reset"></button>`;
+
+/* ---------- fiches techniques (fenêtre) : [libellé, valeur] par langue ---------- */
+const SPEC = {
+  en: { bucket: [['Format','Clear neon bucket'],['For','2 to 4 people'],['Price','Ask our staff']],
+    slush: [['Type','Crushed ice'],['Color','Neon blue'],['Role','Keeps it cold']],
+    bottle: [['Type','Soju'],['Quantity','1 bottle'],['Age','20+ only']],
+    straws: [['Type','Bendy straws'],['Quantity','2'],['Color','Red']],
+    peacock: [['Type','Decor pick'],['Role','Decoration']],
+    umbrella: [['Type','Paper umbrella'],['Role','Decoration']],
+    fan: [['Type','Paper fan'],['Role','Decoration']],
+    candy: [['Type','Gummy candy'],['Mix','Bears, number, fruit slices']] },
+  th: { bucket: [['รูปแบบ','ถังใสเรืองแสง'],['สำหรับ','2–4 คน'],['ราคา','สอบถามพนักงาน']],
+    slush: [['ประเภท','น้ำแข็งเกล็ด'],['สี','ฟ้านีออน'],['หน้าที่','ให้ความเย็น']],
+    bottle: [['ประเภท','โซจู'],['จำนวน','1 ขวด'],['อายุ','20 ปีขึ้นไป']],
+    straws: [['ประเภท','หลอดงอ'],['จำนวน','2'],['สี','แดง']],
+    peacock: [['ประเภท','ไม้ประดับ'],['หน้าที่','ตกแต่ง']],
+    umbrella: [['ประเภท','ร่มกระดาษ'],['หน้าที่','ตกแต่ง']],
+    fan: [['ประเภท','พัดกระดาษ'],['หน้าที่','ตกแต่ง']],
+    candy: [['ประเภท','เยลลี่กัมมี่'],['รวม','หมี ตัวเลข ผลไม้']] },
+  ko: { bucket: [['형태','투명 네온 버킷'],['인원','2~4명'],['가격','직원에게 문의']],
+    slush: [['종류','슬러시 얼음'],['색','네온 블루'],['역할','차갑게 유지']],
+    bottle: [['종류','소주'],['수량','1병'],['나이','20세 이상']],
+    straws: [['종류','주름 빨대'],['수량','2'],['색','빨강']],
+    peacock: [['종류','장식 픽'],['역할','장식']],
+    umbrella: [['종류','종이 우산'],['역할','장식']],
+    fan: [['종류','종이 부채'],['역할','장식']],
+    candy: [['종류','젤리'],['구성','곰, 숫자, 과일']] },
+  ja: { bucket: [['形','クリアなネオンバケット'],['人数','2〜4人'],['価格','スタッフにお尋ねください']],
+    slush: [['種類','クラッシュアイス'],['色','ネオンブルー'],['役割','冷たさをキープ']],
+    bottle: [['種類','ソジュ'],['数量','1本'],['年齢','20歳以上']],
+    straws: [['種類','曲がるストロー'],['数量','2'],['色','赤']],
+    peacock: [['種類','飾りピック'],['役割','飾り']],
+    umbrella: [['種類','紙の傘'],['役割','飾り']],
+    fan: [['種類','紙の扇子'],['役割','飾り']],
+    candy: [['種類','グミ'],['内容','クマ、数字、フルーツ']] },
+  zh: { bucket: [['款式','透明霓虹桶'],['人数','2–4人'],['价格','请询问店员']],
+    slush: [['类型','碎冰'],['颜色','霓虹蓝'],['作用','保持冰凉']],
+    bottle: [['类型','烧酒'],['数量','1瓶'],['年龄','仅限20岁以上']],
+    straws: [['类型','弯头吸管'],['数量','2'],['颜色','红色']],
+    peacock: [['类型','装饰签'],['作用','装饰']],
+    umbrella: [['类型','纸伞'],['作用','装饰']],
+    fan: [['类型','纸扇'],['作用','装饰']],
+    candy: [['类型','软糖'],['组合','小熊、数字、水果']] }
+};
+const MODAL_TX = { en: ['Tech sheet','Close'], th: ['ข้อมูล','ปิด'], ko: ['상세 정보','닫기'], ja: ['詳細シート','閉じる'], zh: ['详细资料','关闭'] };
+const modal = document.createElement('div');
+modal.className = 'bk-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.hidden = true;
+document.body.appendChild(modal);
+let mk = null;
+function sheet(k){
+  mk = k; const lg = lang(), sp = (SPEC[lg] || SPEC.en)[k] || [], mt = MODAL_TX[lg] || MODAL_TX.en, rem = LAYERS.includes(k);
+  modal.innerHTML = `<div class="bk-m-panel"><button class="bk-m-x" type="button" aria-label="${esc(mt[1])}">✕</button>
+    <div class="bk-m-img"><img src="${BASE}thumb/${k}.webp" alt=""></div>
+    <p class="bk-m-k">${esc(mt[0])} · ${esc(T('n').bucket)}</p><h3>${esc(T('n')[k])}</h3><p class="bk-m-d">${esc(T('d')[k])}</p>
+    <dl class="bk-m-spec">${sp.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    ${rem ? `<button class="bk-m-tg" type="button">${esc(gone.has(k) ? T('back') : T('out'))}</button>` : ''}</div>`;
+  modal.hidden = false; requestAnimationFrame(() => modal.classList.add('on'));
+}
+function closeSheet(){ modal.classList.remove('on'); setTimeout(() => { modal.hidden = true; }, 220); mk = null; }
+modal.addEventListener('click', e => {
+  if (e.target === modal || e.target.closest('.bk-m-x')) return closeSheet();
+  if (e.target.closest('.bk-m-tg') && mk){ const k = mk; setGone(k, !gone.has(k)); sheet(k); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeSheet(); });
 
 /* ---------- sons (fichiers de quelques Ko, seulement si le son du site est allumé) ---------- */
 const AUD = {};
@@ -139,10 +203,10 @@ function setGone(k, out){
 }
 sec.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || !sec.contains(t)) return;
-  if (t.classList.contains('bk-dot')){ if (dragged) return; front(); open = t.dataset.k; snd('put'); card(); }
+  if (t.classList.contains('bk-dot')){ if (dragged) return; front(); open = t.dataset.k; card(); sheet(open); }
   else if (t.classList.contains('bk-reset')){ front(); if (!gone.size) return; [...gone].forEach(k => { gone.delete(k); $$(`[data-k="${k}"]`).forEach(x => x.classList.remove('off')); $$(`.bk-chip[data-k="${k}"]`).forEach(c => c.setAttribute('aria-pressed', true)); }); snd('reset'); card(); }
   else if (t.classList.contains('bk-chip') || t.classList.contains('bk-tg')){ const k = t.dataset.k; if (t.classList.contains('bk-chip')) open = k; setGone(k, !gone.has(k)); }
-  else if (t.id === 'bkAbout'){ open = 'bucket'; snd('put'); card(); }
+  else if (t.id === 'bkAbout'){ open = 'bucket'; card(); sheet('bucket'); }
 });
 
 /* ---------- 48 images : préchargées quand la section approche (simple test de scroll) ---------- */

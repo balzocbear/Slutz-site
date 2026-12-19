@@ -618,3 +618,22 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.bk-dot i{animation:none}}
 
 .bk-hint.warn{border-color:var(--pink);color:#fff;background:rgba(60,8,50,.9)}
+
+/* ---------- Bucket : fenêtre fiche technique (v39, sans flou) ---------- */
+.bk-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(5,2,12,.86);opacity:0;transition:opacity .22s}
+.bk-modal.on{opacity:1}
+.bk-modal[hidden]{display:none}
+.bk-m-panel{position:relative;width:min(420px,100%);max-height:88vh;overflow:auto;padding:22px 22px 20px;border-radius:26px;background:#12071f;
+  border:2px solid rgba(255,106,230,.8);box-shadow:0 0 0 1px rgba(25,242,255,.35) inset;transform:translateY(14px) scale(.97);transition:transform .25s}
+.bk-modal.on .bk-m-panel{transform:none}
+.bk-m-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;cursor:pointer;color:#fff;font-size:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25)}
+.bk-m-img{height:180px;margin:4px 0 14px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(25,242,255,.16),rgba(0,0,0,0) 70%),#07030d;border:1px solid rgba(25,242,255,.3)}
+.bk-m-img img{max-width:86%;max-height:160px;object-fit:contain}
+.bk-m-k{margin:0;font-weight:800;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.bk-m-panel h3{margin:4px 0 8px;font-family:var(--disp);font-size:24px;line-height:1.15;color:#fff}
+.bk-m-d{margin:0 0 14px;color:var(--muted);line-height:1.55}
+.bk-m-spec{margin:0;display:grid;gap:8px}
+.bk-m-spec div{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,106,230,.35)}
+.bk-m-spec dt{color:var(--muted);font-weight:600;font-size:13.5px}
+.bk-m-spec dd{margin:0;color:#fff;font-weight:800;font-size:13.5px;text-align:right}
+.bk-m-tg{display:block;width:100%;margin-top:16px;height:44px;border-radius:99px;cursor:pointer;font-weight:900;font-size:15px;color:#0a0414;background:var(--cyan);border:0}
