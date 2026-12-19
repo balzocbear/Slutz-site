@@ -194,7 +194,7 @@ safe(() => { const b = $('#altBtn'); if (!b) return; if (!alt){ b.hidden = true;
   b.addEventListener('click', () => setAlt(!SND.alt));
 });
 document.addEventListener('click', e => {
-  const el = e.target.closest('a,button'); if (!el || el.matches('[data-snd]')) return;
+  const el = e.target.closest('a,button'); if (!el || el.matches('[data-snd]') || el.closest('[data-nosfx]')) return;
   sfx(el.closest('.promo-in,.promo-btn,.bub,#phone,#altBtn,#inAlt,#joinBtn') ? 'clink' : el.closest('.gcard,.bento figure') ? 'open' : el.closest('[data-lang],.lang-btn') ? 'scratch' : el.closest('.btn') ? 'open' : 'tap');
 }, true);
 
