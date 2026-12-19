@@ -616,3 +616,5 @@ a,button{-webkit-tap-highlight-color:transparent}
   .bk-chips{justify-content:center}.bk-about{display:block;margin:12px auto 0}
 }
 @media (prefers-reduced-motion:reduce){.bk-dot i{animation:none}}
+
+.bk-hint.warn{border-color:var(--pink);color:#fff;background:rgba(60,8,50,.9)}

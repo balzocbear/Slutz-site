@@ -11,7 +11,7 @@ const fancy = s => esc(s).replace(/\*(.+?)\*/g, '<span class="g">$1</span>');
 
 /* ---------- textes (le bar pourra corriger les descriptions ici) ---------- */
 const TX = {
-  en: { btn: 'Bucket Signature', kicker: 'Signature', title: 'The Slutz *Signature Bucket*.',
+  en: { lock: 'Put everything back to spin it', btn: 'Bucket Signature', kicker: 'Signature', title: 'The Slutz *Signature Bucket*.',
     sub: 'Drag it to spin it 360°. Tap a dot to see what is inside, or tap the chips to take items out and put them back.',
     hint: 'Drag to spin', loading: 'Loading 360°…', reset: 'Put everything back', about: 'About the bucket', out: 'Take it out', back: 'Put it back',
     share: 'To share: 2 to 4 people', price: 'Price: ask our staff',
@@ -25,7 +25,7 @@ const TX = {
       umbrella: 'The classic paper cocktail umbrella, just for decoration.',
       fan: 'A folded green paper fan on the side, just for decoration.',
       candy: 'Gummy bears, a gummy number and fruit jelly slices on top of the ice.' } },
-  th: { btn: 'Bucket Signature', kicker: 'ซิกเนเจอร์', title: '*Signature Bucket* ของ Slutz',
+  th: { lock: 'ใส่กลับทั้งหมดก่อนจึงจะหมุนได้', btn: 'Bucket Signature', kicker: 'ซิกเนเจอร์', title: '*Signature Bucket* ของ Slutz',
     sub: 'ลากเพื่อหมุนดูรอบ 360° แตะจุดเพื่อดูว่ามีอะไรบ้าง หรือแตะปุ่มเพื่อเอาของออกแล้วใส่กลับ',
     hint: 'ลากเพื่อหมุน', loading: 'กำลังโหลด 360°…', reset: 'ใส่กลับทั้งหมด', about: 'เกี่ยวกับบัคเก็ต', out: 'เอาออก', back: 'ใส่กลับ',
     share: 'แชร์ได้ 2–4 คน', price: 'ราคา: สอบถามพนักงาน',
@@ -39,7 +39,7 @@ const TX = {
       umbrella: 'ร่มกระดาษค็อกเทลแบบคลาสสิก ใช้ตกแต่ง',
       fan: 'พัดกระดาษพับสีเขียวด้านข้าง ใช้ตกแต่ง',
       candy: 'เยลลี่หมี เยลลี่รูปตัวเลข และเยลลี่ผลไม้ วางอยู่บนน้ำแข็ง' } },
-  ko: { btn: 'Bucket Signature', kicker: '시그니처', title: 'Slutz *시그니처 버킷*.',
+  ko: { lock: '모두 다시 넣어야 돌릴 수 있어요', btn: 'Bucket Signature', kicker: '시그니처', title: 'Slutz *시그니처 버킷*.',
     sub: '드래그해서 360° 돌려 보세요. 점을 누르면 구성품을, 칩을 누르면 아이템을 빼고 다시 넣을 수 있어요.',
     hint: '드래그해서 회전', loading: '360° 불러오는 중…', reset: '모두 다시 넣기', about: '버킷 소개', out: '빼기', back: '다시 넣기',
     share: '공유: 2~4명', price: '가격: 직원에게 문의',
@@ -53,7 +53,7 @@ const TX = {
       umbrella: '클래식한 종이 칵테일 우산, 장식용이에요.',
       fan: '옆에 꽂은 초록색 종이 부채, 장식용이에요.',
       candy: '곰젤리, 숫자 젤리, 과일 젤리 조각이 얼음 위에 올라가요.' } },
-  ja: { btn: 'Bucket Signature', kicker: 'シグネチャー', title: 'Slutzの*シグネチャーバケット*。',
+  ja: { lock: 'すべて戻すと回転できます', btn: 'Bucket Signature', kicker: 'シグネチャー', title: 'Slutzの*シグネチャーバケット*。',
     sub: 'ドラッグで360°回転。点をタップすると中身を、チップをタップするとアイテムを外したり戻したりできます。',
     hint: 'ドラッグで回転', loading: '360°を読み込み中…', reset: 'すべて戻す', about: 'バケットについて', out: '外す', back: '戻す',
     share: 'シェア：2〜4人', price: '価格：スタッフにお尋ねください',
@@ -67,7 +67,7 @@ const TX = {
       umbrella: '定番の紙のカクテル傘。飾りです。',
       fan: '横に挿した緑の紙の扇子。飾りです。',
       candy: 'クマのグミ、数字のグミ、フルーツゼリーが氷の上にのっています。' } },
-  zh: { btn: 'Bucket Signature', kicker: '招牌', title: 'Slutz *招牌冰桶*。',
+  zh: { lock: '全部放回后才能旋转', btn: 'Bucket Signature', kicker: '招牌', title: 'Slutz *招牌冰桶*。',
     sub: '拖动可360°旋转。点圆点看里面有什么，点按钮可以把物品拿出来再放回去。',
     hint: '拖动旋转', loading: '正在加载 360°…', reset: '全部放回', about: '关于冰桶', out: '拿出来', back: '放回去',
     share: '分享：2–4人', price: '价格：请询问店员',
@@ -126,6 +126,8 @@ function render(){
   card();
 }
 function front(){ stopT = true; cancelAnimationFrame(anim); clearTimeout(back); draw(0); spinMode(false); }
+let lockT = 0;
+function locked(){ hint.textContent = T('lock'); hint.classList.add('warn'); clearTimeout(lockT); lockT = setTimeout(() => { hint.textContent = T('hint'); hint.classList.remove('warn'); }, 2200); }
 function setGone(k, out){
   front();
   out ? gone.add(k) : gone.delete(k);
@@ -170,7 +172,7 @@ function goFront(){
 function later(){ clearTimeout(back); back = setTimeout(goFront, 1600); }
 function teaser(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const go = () => { const r = sec.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.bottom < innerHeight * .3) return false;
+  const go = () => { if (gone.size || stopT) return true; const r = sec.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.bottom < innerHeight * .3) return false;
     spinMode(true); let n = 0; const step = () => { if (stopT){ if (!dragged) goFront(); return; } draw(++n); if (n < N) anim = requestAnimationFrame(() => setTimeout(step, 22)); else spinMode(false); }; step(); return true; };
   if (go()) return;
   const t = () => { if (go()) removeEventListener('scroll', t); }; addEventListener('scroll', t, { passive: true });
@@ -183,14 +185,14 @@ stage.addEventListener('pointerdown', e => {
 stage.addEventListener('pointermove', e => {
   if (!down || e.pointerId !== down.id || !ready) return;
   const dx = e.clientX - down.x;
-  if (!dragged){ if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - down.y)) return; dragged = true; spinMode(true); try { stage.setPointerCapture(e.pointerId); } catch (er) {} }
+  if (!dragged){ if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - down.y)) return; if (gone.size){ locked(); down = null; return; } dragged = true; spinMode(true); try { stage.setPointerCapture(e.pointerId); } catch (er) {} }
   draw(down.f - dx / stage.clientWidth * N * .9);
 });
 const up = e => { if (!down || (e && e.pointerId !== down.id)) return; down = null; if (!dragged && stage.classList.contains('spin')) goFront(); if (dragged){ later(); setTimeout(() => { dragged = false; }, 50); } };
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('lostpointercapture', up);
 /* pavé tactile / molette horizontale (ou Maj + molette) : ne bloque jamais le défilement normal de la page */
 stage.addEventListener('wheel', e => {
-  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0); if (!d || !ready) return;
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0); if (!d || !ready) return; if (gone.size){ e.preventDefault(); locked(); return; }
   e.preventDefault(); stopT = true; cancelAnimationFrame(anim); if (!stage.classList.contains('spin')){ spinMode(true); draw(0); } draw(fr + d / 25); later();
 }, { passive: false });
 stage.addEventListener('dragstart', e => e.preventDefault());
