@@ -559,3 +559,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .blob{filter:none;animation:none!important;will-change:auto;-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent)}
 }
+
+/* SEO : court texte lisible par Google, en pied de page */
+.seo-txt{max-width:560px;margin:8px auto 0;padding:0 18px;font-size:12px;line-height:1.55;opacity:.75;text-align:center}

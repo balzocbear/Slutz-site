@@ -296,13 +296,13 @@ function background(){
 const girls = (C.girls || []).map(g => g.src);
 function photos(){
   $('.pill-logo img').src = C.logo; $('.foot-logo').src = C.logo;
-  $('#heroStack').insertAdjacentHTML('afterbegin', (C.heroPhotos || []).slice(0, 3).map((s, i) => `<div class="card c${i + 1}"><img src="${esc(s)}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join(''));
+  $('#heroStack').insertAdjacentHTML('afterbegin', (C.heroPhotos || []).slice(0, 3).map((s, i) => `<div class="card c${i + 1}"><img src="${esc(s)}" alt="Slutz Bar party, Soi 6 Pattaya" ${i ? 'loading="lazy"' : ''}></div>`).join(''));
   const bar = C.barPhotos || [];
   if (!bar.length){ $('#barPhotos').remove(); $('#bar .bar-in').classList.add('solo'); }
-  else $('#barPhotos').innerHTML = bar.map((s, i) => `<figure data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy"></figure>`).join('');
+  else $('#barPhotos').innerHTML = bar.map((s, i) => `<figure data-i="${i}"><img src="${esc(s)}" alt="Inside Slutz Bar, Soi 6 Pattaya" loading="lazy"></figure>`).join('');
   $$('#barPhotos figure').forEach(f => f.addEventListener('click', () => lb(bar, +f.dataset.i)));
   $('#girlsGrid').innerHTML = (C.girls || []).map((g, i) => `<button class="gcard reveal" type="button" data-i="${i}" aria-label="Photo ${i + 1}">
-    <div class="ph"><img src="${esc(g.thumb || g.src)}" alt="" loading="lazy"></div>
+    <div class="ph"><img src="${esc(g.thumb || g.src)}" alt="Slutz Bar hostess ${i + 1}, Soi 6 Pattaya" loading="lazy"></div>
     <span class="num">#${String(i + 1).padStart(2, '0')}</span>
     <span class="hrt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
     ${g.name ? `<span class="nm">${esc(g.name)}</span>` : ''}</button>`).join('');
@@ -340,7 +340,7 @@ $('#lb').addEventListener('touchend', e => { const d = e.changedTouches[0].clien
 const ST = C.stories || [];
 const stPic = s => s.image || s.poster || '';
 function stories(){
-  $('#bubbles').innerHTML = ST.map((s, i) => `<button class="bub" type="button" data-i="${i}"><span class="ring"><img src="${esc(stPic(s))}" alt="" loading="lazy"></span>${esc(L(s.label) || '')}</button>`).join('');
+  $('#bubbles').innerHTML = ST.map((s, i) => `<button class="bub" type="button" data-i="${i}"><span class="ring"><img src="${esc(stPic(s))}" alt="${esc(L(s.label) || 'Slutz Bar video')}" loading="lazy"></span>${esc(L(s.label) || '')}</button>`).join('');
   $$('#bubbles .bub').forEach(b => b.addEventListener('click', () => sv(+b.dataset.i)));
   const ph = $('.ph-img');
   if (ST[0]){ ph.poster = stPic(ST[0]); if (ST[0].video){ ph.src = ST[0].video; ph.muted = true;
