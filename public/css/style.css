@@ -637,3 +637,47 @@ a,button{-webkit-tap-highlight-color:transparent}
 .bk-m-spec dt{color:var(--muted);font-weight:600;font-size:13.5px}
 .bk-m-spec dd{margin:0;color:#fff;font-weight:800;font-size:13.5px;text-align:right}
 .bk-m-tg{display:block;width:100%;margin-top:16px;height:44px;border-radius:99px;cursor:pointer;font-weight:900;font-size:15px;color:#0a0414;background:var(--cyan);border:0}
+
+/* ---------- téléphone : barre du haut sur 2 lignes, le bouton doré ne recouvre plus les titres (v40) ---------- */
+@media (max-width:860px){
+  .top{column-gap:6px}
+  .bk-btn,.menu-btn,.join-btn{height:34px;margin:0}
+  .bk-btn{margin-left:auto}.join-btn{margin-right:auto}
+}
+@media (max-width:480px){
+  .bk-btn{padding:0 9px;font-size:10.5px;letter-spacing:.01em}.bk-btn i{display:none}
+  .menu-btn{padding:0 10px;font-size:10px;letter-spacing:.03em}
+  .join-btn{padding:0 10px;font-size:11.5px}
+}
+@media (max-width:350px){
+  .top{column-gap:4px}
+  .bk-btn{padding:0 7px;font-size:9.5px}.menu-btn{padding:0 7px;font-size:9px}.join-btn{padding:0 7px;font-size:10px}
+}
+
+@media (max-width:350px){
+  .top .promo-btn{padding:0 8px;font-size:9.5px;gap:5px;letter-spacing:.02em}
+  .top .status{padding:0 7px;font-size:10.5px;gap:5px}
+  .top .lang-btn{padding:0 8px}.snd{width:34px}
+}
+
+/* ---------- ordinateur : « Bucket Signature » dans la barre, plus par-dessus le contenu (v40) ---------- */
+.pill a{white-space:nowrap}
+@media (min-width:1101px){.bk-btn{position:static}}
+@media (min-width:1101px) and (max-width:1640px){
+  .top{gap:8px}.top-l{gap:6px}.top-act{gap:6px}
+  .top-l .chip{padding:0 11px;font-size:10.5px;letter-spacing:.03em;gap:6px}
+  .join-btn{padding:0 12px;font-size:12.5px}
+  .pill a{padding:10px 9px;font-size:14px}
+  .pill a.pill-logo{padding:0 5px}.pill-logo img{height:32px}
+  .top .status{padding:0 11px 0 10px;font-size:12px}
+  .top .status .tz{display:none}
+}
+@media (min-width:1101px) and (max-width:1340px){
+  .top-l .chip{font-family:"Outfit",sans-serif;font-size:11px;padding:0 9px;letter-spacing:.01em}
+  .top-l .chip i,.top .status .st-till,.top .lang-btn svg{display:none}
+  .join-btn{padding:0 9px;font-size:11.5px}
+  .pill a{padding:10px 7px;font-size:13px}
+}
+@media (min-width:861px) and (max-width:960px){
+  .pill a{padding:10px 9px;font-size:13.5px}.top .promo-btn{padding:0 10px;font-size:11px}
+}

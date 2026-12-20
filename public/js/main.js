@@ -14,6 +14,13 @@ const fancy = s => esc(s).replace(/\*(.+?)\*/g, '<span class="g">$1</span>');
 const tbc = on => on ? ` <span class="tbc">${esc(T('tbc'))}</span>` : '';
 const I = C.info || {};
 
+/* ---------- bouton retour du téléphone : ferme la fenêtre ouverte au lieu de quitter le site ---------- */
+const BK = { fn: null, skip: 0 };
+const backOpen = fn => { if (!BK.fn) history.pushState({ slzWin: 1 }, ''); BK.fn = fn; };
+const backDone = () => { if (!BK.fn) return; BK.fn = null; if (history.state && history.state.slzWin){ BK.skip++; history.back(); } };
+addEventListener('popstate', () => { if (BK.skip){ BK.skip--; return; } const f = BK.fn; BK.fn = null; if (f) f(); });
+window.SLZ_BACK = { open: backOpen, done: backDone };
+
 /* ---------- langue ---------- */
 function applyLang(){
   document.documentElement.lang = lang;
@@ -213,7 +220,7 @@ function intro(){
   else {
     const poster = (wide && C.intro.posterWide) || C.intro.poster; if (poster) v.poster = poster;
     /* vidéo verticale sur un écran large : au centre, avec la même image floutée derrière */
-    if (wide && !C.intro.videoWide && poster){ box.classList.add('tall'); box.style.setProperty('--in-poster', `url("${poster}")`); }
+    if (wide && !C.intro.videoWide && poster){ box.classList.add('tall'); box.style.setProperty('--in-poster', `url("${new URL(poster, document.baseURI).href}")`); }
     v.muted = true; v.defaultMuted = true; v.loop = true;
     v.addEventListener('error', () => { v.remove(); noFilm(); }, { once: true });
     v.addEventListener('playing', () => { box.classList.add('play'); setTimeout(showEnd, 700); }, { once: true });
@@ -311,11 +318,11 @@ function photos(){
 
 /* visionneuse photos */
 const LB = { list: [], i: 0 };
-function lb(list, i){ LB.list = list; LB.i = i; $('#lb').hidden = false; document.body.style.overflow = 'hidden'; lbShow(); }
+function lb(list, i){ LB.list = list; LB.i = i; $('#lb').hidden = false; document.body.style.overflow = 'hidden'; lbShow(); backOpen(lbClose); }
 function lbShow(){ const n = LB.list.length; LB.i = (LB.i + n) % n; $('#lb').classList.toggle('single', n < 2); const it = LB.list[LB.i], v = $('#lb video'), im = $('#lb img');
   if (/\.mp4$/i.test(it)){ im.hidden = true; v.hidden = false; if (v.getAttribute('src') !== it){ v.poster = it.replace(/\.mp4$/i, '.webp'); v.src = it; } v.muted = true; v.play().catch(() => {}); }
   else { v.pause(); v.hidden = true; v.removeAttribute('src'); im.hidden = false; im.src = it; } $('.lb-count').textContent = `${LB.i + 1} / ${n}`; }
-function lbClose(){ const v = $('#lb video'); v.pause(); v.removeAttribute('src'); v.load(); $('#lb').hidden = true; document.body.style.overflow = ''; }
+function lbClose(){ const v = $('#lb video'); v.pause(); v.removeAttribute('src'); v.load(); $('#lb').hidden = true; document.body.style.overflow = ''; backDone(); }
 $('.lb-x').addEventListener('click', lbClose);
 /* bouton doré « ร่วมทีมกับเรา » : ouvre l'affiche de recrutement en grand */
 safe(() => { const b = $('#joinBtn'), src = (C.join || {}).poster; if (!b) return; if (!src){ b.hidden = true; return; }
@@ -324,8 +331,8 @@ safe(() => { const b = $('#joinBtn'), src = (C.join || {}).poster; if (!b) retur
 safe(() => { const b = $('#menuBtn'), M = C.drinkMenu || [], d = $('#dmenu'); if (!b || !M.length) return; b.hidden = false;
   const tr = v => typeof v === 'string' ? v : (v[lang] || v.en);
   const draw = () => { $('#dmCols').innerHTML = M.map(c => `<section class="dm-cat"><h3>${esc(tr(c.cat))}</h3>${c.items.map(([n, p]) => `<p><span>${esc(tr(n))}</span><b>${p}</b></p>`).join('')}</section>`).join(''); };
-  const close = () => { d.hidden = true; document.body.style.overflow = ''; };
-  b.addEventListener('click', () => { draw(); d.hidden = false; d.scrollTop = 0; document.body.style.overflow = 'hidden'; });
+  const close = () => { d.hidden = true; document.body.style.overflow = ''; backDone(); };
+  b.addEventListener('click', () => { draw(); d.hidden = false; d.scrollTop = 0; document.body.style.overflow = 'hidden'; backOpen(close); });
   $('.dm-x').addEventListener('click', close);
   d.addEventListener('click', e => { if (e.target === d) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) close(); }); });
@@ -351,7 +358,7 @@ function stories(){
   $('.sv-bars').innerHTML = ST.map(() => '<i><b></b></i>').join('');
 }
 const SV = { i: 0, t0: 0, raf: 0, dur: 5000 };
-function sv(i){ $('#sv').hidden = false; document.body.style.overflow = 'hidden'; svGo(i); }
+function sv(i){ $('#sv').hidden = false; document.body.style.overflow = 'hidden'; svGo(i); backOpen(svClose); }
 function svGo(i){
   if (i < 0) i = 0;
   if (i >= ST.length) return svClose();
@@ -378,7 +385,7 @@ function svGo(i){
   };
   SV.raf = requestAnimationFrame(step);
 }
-function svClose(){ cancelAnimationFrame(SV.raf); $('.sv-vid').pause(); $('#sv').hidden = true; document.body.style.overflow = ''; }
+function svClose(){ cancelAnimationFrame(SV.raf); $('.sv-vid').pause(); $('#sv').hidden = true; document.body.style.overflow = ''; backDone(); }
 $('.sv-x').addEventListener('click', svClose);
 $('.sv-zone.prev').addEventListener('click', () => svGo(SV.i - 1));
 $('.sv-zone.next').addEventListener('click', () => svGo(SV.i + 1));
@@ -410,11 +417,9 @@ const ICON = {
   yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z"/></svg>'
 };
 function renderSocials(){
-  $('#socials').innerHTML = (I.socials || []).map(s => {
-    const ok = s.url && s.url !== '#';
-    return `<a class="soc ${esc(s.icon || '')}" href="${ok ? esc(s.url) : '#'}"${ok ? ' target="_blank" rel="noopener"' : ' data-nolink'}>${ICON[s.icon] || ''}<span>${esc(s.name)}</span></a>`;
-  }).join('');
-  $$('#socials [data-nolink]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  /* un réseau sans vrai lien ("#") reste caché : il apparaît tout seul dès que le lien est mis dans content.js */
+  $('#socials').innerHTML = (I.socials || []).filter(s => s.url && s.url !== '#').map(s =>
+    `<a class="soc ${esc(s.icon || '')}" href="${esc(s.url)}" target="_blank" rel="noopener">${ICON[s.icon] || ''}<span>${esc(s.name)}</span></a>`).join('');
 }
 function map(){
   $('#mapLink').href = I.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(I.mapQuery || 'Soi 6 Pattaya')}`;

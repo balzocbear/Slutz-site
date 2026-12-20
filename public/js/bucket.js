@@ -158,9 +158,10 @@ function sheet(k){
     <p class="bk-m-k">${esc(mt[0])} · ${esc(T('n').bucket)}</p><h3>${esc(T('n')[k])}</h3><p class="bk-m-d">${esc(T('d')[k])}</p>
     <dl class="bk-m-spec">${sp.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     ${rem ? `<button class="bk-m-tg" type="button">${esc(gone.has(k) ? T('back') : T('out'))}</button>` : ''}</div>`;
-  modal.hidden = false; requestAnimationFrame(() => modal.classList.add('on'));
+  modal.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => modal.classList.add('on'));
+  if (window.SLZ_BACK) SLZ_BACK.open(closeSheet);
 }
-function closeSheet(){ modal.classList.remove('on'); setTimeout(() => { modal.hidden = true; }, 220); mk = null; }
+function closeSheet(){ modal.classList.remove('on'); mk = null; document.body.style.overflow = ''; setTimeout(() => { if (!mk) modal.hidden = true; }, 220); if (window.SLZ_BACK) SLZ_BACK.done(); }
 modal.addEventListener('click', e => {
   if (e.target === modal || e.target.closest('.bk-m-x')) return closeSheet();
   if (e.target.closest('.bk-m-tg') && mk){ const k = mk; setGone(k, !gone.has(k)); sheet(k); }
